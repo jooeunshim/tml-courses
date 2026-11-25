@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSTU Courses | TML, Teachers College</title>
+  <meta name="description" content="Course offerings, highlights, stories, and syllabi for MSTU courses in the Communication, Media, and Learning Technologies Design (TML) program at Teachers College, Columbia University.">
+  <meta property="og:title" content="MSTU Courses | TML, Teachers College">
+  <meta property="og:description" content="Browse MSTU courses by semester, with course highlights, student stories, and syllabi.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="topbar-title">MSTU Courses</span>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">MSTU</div>
+      <div>
+        <div class="brand-title" id="brandTitle">MSTU Courses</div>
+        <div class="brand-sub" id="brandSub"></div>
+      </div>
+    </div>
+
+    <label class="semester-picker">
+      <span>Semester</span>
+      <select id="semesterSelect" aria-label="Choose semester"></select>
+    </label>
+
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-item" data-tab="table" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>
+        Course Table
+      </a>
+      <a class="nav-item" data-tab="courses" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        Course Details
+      </a>
+      <div class="nav-sub" id="featuredNav"></div>
+    </nav>
+
+    <div class="sidebar-foot" id="sidebarFoot"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" class="main" tabindex="-1">
+    <div id="view" class="view" aria-live="polite"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <figure>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data/site.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

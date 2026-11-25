@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""
+Convert one sheet of the MSTU course catalog Excel file into a data file
+the website can read (data/<semester-id>/catalog.js).
+
+Usage (run from the repository folder):
+
+    pip install openpyxl
+    python3 tools/excel_to_catalog.py "MSTU_Course_Catalog.xlsx" "MSTU Course-2027 Spring" 2027-spring
+
+Arguments:
+    1. path to the .xlsx file
+    2. sheet name (exactly as it appears on the Excel tab)
+    3. semester id used by the site (e.g. 2027-spring, 2027-fall)
+
+The script only rewrites catalog.js. Rich course pages (highlights, stories,
+photos, flyers, syllabi) live in data/<semester-id>/details.js and are never
+touched by this script.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    import openpyxl
+except ImportError:
+    sys.exit("openpyxl is required. Install it with:  pip install openpyxl")
+
+DAY_NAMES = {"M": "Mon", "T": "Tue", "W": "Wed", "R": "Thu", "F": "Fri", "S": "Sat", "U": "Sun"}
+
+
+def clean(value):
+    if value is None:
+        return ""
+    return re.sub(r"[ \t]+", " ", str(value)).strip()
+
+
+def split_list(value):
+    parts = re.split(r"[/\n]", clean(value))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def fmt_time(t):
+    t = t.strip().lower()
+    m = re.match(r"0?(\d{1,2}):(\d{2})\s*(am|pm)", t)
+    if not m:
+        return t, ""
+    return f"{int(m.group(1))}:{m.group(2)}", m.group(3)
+
+
+def parse_schedule(raw):
+    raw = clean(raw)
+    note = ""
+    if "\n" in raw or "(" in raw:
+        m = re.search(r"\(([^)]*)\)", raw)
+        if m:
+            note = m.group(1).strip()
+        raw = re.sub(r"\([^)]*\)", "", raw).replace("\n", " ").strip()
+    if not raw or raw.upper().startswith("TBA"):
+        return {"days": [], "time": "TBA", "label": "TBA", "note": note}
+    m = re.match(r"([MTWRFSU]+)\s+(.+)", raw)
+    if not m:
+        return {"days": [], "time": raw, "label": raw, "note": note}
+    days = [DAY_NAMES.get(d, d) for d in m.group(1)]
+    times = m.group(2).split("-")
+    if len(times) == 2:
+        (s, sp), (e, ep) = fmt_time(times[0]), fmt_time(times[1])
+        time = f"{s} to {e} {ep}" if sp == ep else f"{s} {sp} to {e} {ep}"
+    else:
+        time = m.group(2)
+    label = f"{'/'.join(days)} {time}"
+    return {"days": days, "time": time, "label": label, "note": note}
+
+
+def normalize_format(raw):
+    r = clean(raw).lower()
+    if "hybrid" in r:
+        return "Hybrid"
+    if "online" in r:
+        return "Online"
+    if "in-person" in r or "in person" in r:
+        return "In-Person"
+    return "TBA"
+
+
+def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    xlsx, sheet, semester_id = sys.argv[1], sys.argv[2], sys.argv[3]
+    wb = openpyxl.load_workbook(xlsx, data_only=True)
+    if sheet not in wb.sheetnames:
+        sys.exit(f"Sheet not found: {sheet}\nAvailable sheets: {wb.sheetnames}")
+    ws = wb[sheet]
+
+    rows = list(ws.iter_rows(values_only=True))
+    title = clean(rows[0][0]) if rows and rows[0] else ""
+    header_idx = next(i for i, r in enumerate(rows) if r and clean(r[0]) == "Course Code")
+    header = [clean(h) for h in rows[header_idx]]
+    col = {name: header.index(name) for name in header if name and name != "Description"}
+    desc_cols = [i for i, h in enumerate(header) if h == "Description"]
+
+    courses, seen, warnings = [], set(), []
+    for r in rows[header_idx + 1:]:
+        if not r or not clean(r[col["Course Code"]]):
+            continue
+        code = clean(r[col["Course Code"]])
+        sections = split_list(r[col["Section"]])
+        # The right-most Description column holds the full, current text.
+        description = clean(r[desc_cols[-1]]) if desc_cols else ""
+        if not description:
+            warnings.append(f"{code} {'/'.join(sections)}: no description in the right-most Description column")
+        location = clean(r[col["Location"]])
+        if location.upper() == "ONLINE ONLINE":
+            location = "Online"
+        slug = re.sub(r"[^a-z0-9]+", "-", f"{code} {sections[0] if sections else ''}".lower()).strip("-")
+        base, n = slug, 2
+        while slug in seen:
+            slug, n = f"{base}-{n}", n + 1
+        seen.add(slug)
+        courses.append({
+            "id": slug,
+            "key": f"{code}-{sections[0] if sections else ''}",
+            "code": code,
+            "sections": sections,
+            "title": clean(r[col["Course Title"]]),
+            "instructors": split_list(r[col["Instructor"]]),
+            "credits": clean(r[col["Credits"]]),
+            "schedule": parse_schedule(r[col["Days & Time"]]),
+            "format": normalize_format(r[col["Format"]]),
+            "formatLabel": clean(r[col["Format"]]).replace("\n", " "),
+            "location": location,
+            "description": description,
+        })
+
+    out = Path(__file__).resolve().parent.parent / "data" / semester_id / "catalog.js"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"sourceTitle": title, "sourceSheet": sheet, "courses": courses}
+    out.write_text(
+        "// Generated by tools/excel_to_catalog.py. Edit the Excel file and re-run the script\n"
+        "// instead of editing this file by hand.\n"
+        f"window.MSTU.catalogs[{json.dumps(semester_id)}] = "
+        + json.dumps(payload, indent=2, ensure_ascii=False)
+        + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {len(courses)} courses to {out}")
+    for w in warnings:
+        print("WARNING:", w)
+
+
+if __name__ == "__main__":
+    main()

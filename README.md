@@ -1,0 +1,40 @@
+# MSTU Courses
+
+A small website for promoting MSTU courses in the Communication, Media, and Learning Technologies Design (TML) program at Teachers College, Columbia University. It runs on GitHub Pages with plain HTML, CSS, and JavaScript. There is no build step.
+
+## What is where
+
+| Path | What it holds | Who edits it |
+| --- | --- | --- |
+| `data/site.js` | Site title, list of semesters | Site maintainer |
+| `data/<semester>/catalog.js` | Course table for one semester, generated from the Excel catalog | The script below |
+| `data/<semester>/details.js` | Course pages: highlights, stories, photos, flyer, syllabus | Each instructor |
+| `assets/img/courses/<course>/` | Photos and flyer images | Each instructor |
+| `tools/excel_to_catalog.py` | Converts the Excel catalog into `catalog.js` | Site maintainer |
+
+## Add or update a course page
+
+1. Open `data/2027-spring/details.js` (on GitHub, click the file, then the pencil icon).
+2. Copy the `"MSTU 4088-002"` block and change the key to your course code and first section, for example `"MSTU 4133-001"`.
+3. Fill in any fields you want. Leave out a field and that part of the page is hidden.
+4. Upload photos to `assets/img/courses/<your-course>/` (Add file, then Upload files) and point `src` to them.
+5. Commit. The site updates in about a minute.
+
+## Add a new semester
+
+```bash
+pip install openpyxl
+python3 tools/excel_to_catalog.py "MSTU_Course_Catalog.xlsx" "MSTU Course-2027 Fall" 2027-fall
+```
+
+Then add `{ id: "2027-fall", label: "Fall 2027" }` to the `semesters` list in `data/site.js`. Put the newest semester first so it opens by default. Copy last semester's `details.js` into the new folder if instructors want to keep their pages.
+
+The script uses the right-most **Description** column of the sheet and prints a warning for any course without one.
+
+## Preview locally
+
+Open `index.html` in a browser. Everything works from the file system, so no local server is needed.
+
+## Links
+
+Each course has a shareable address, for example `.../#/2027-spring/courses/mstu-4088-002`.
