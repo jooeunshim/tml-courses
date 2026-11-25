@@ -1,0 +1,13 @@
+{
+  "_about": "Rules applied every time excel_to_catalog.py runs. 'exclude' lists course codes to leave off the site. 'instructors' replaces the instructor names from the Excel file for a course code.",
+  "exclude": [
+    "MSTU 4901",
+    "MSTU 6201",
+    "MSTU 6901",
+    "MSTU 7501",
+    "MSTU 8900"
+  ],
+  "instructors": {
+    "MSTU 6401": ["M Khreiche"]
+  }
+}

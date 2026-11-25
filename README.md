@@ -11,6 +11,7 @@ A small website for promoting MSTU courses in the Communication, Media, and Lear
 | `data/<semester>/details.js` | Course pages: highlights, stories, photos, flyer, syllabus | Each instructor |
 | `assets/img/courses/<course>/` | Photos and flyer images | Each instructor |
 | `tools/excel_to_catalog.py` | Converts the Excel catalog into `catalog.js` | Site maintainer |
+| `tools/catalog_rules.json` | Courses to leave off the site, instructor name overrides | Site maintainer |
 
 ## Add or update a course page
 
@@ -30,6 +31,10 @@ python3 tools/excel_to_catalog.py "MSTU_Course_Catalog.xlsx" "MSTU Course-2027 F
 Then add `{ id: "2027-fall", label: "Fall 2027" }` to the `semesters` list in `data/site.js`. Put the newest semester first so it opens by default. Copy last semester's `details.js` into the new folder if instructors want to keep their pages.
 
 The script uses the right-most **Description** column of the sheet and prints a warning for any course without one.
+
+## Hide a course or change its instructor
+
+Edit `tools/catalog_rules.json`, then re-run the script. `exclude` lists course codes that should not appear on the site (dissertation advisement, independent study, and so on). `instructors` replaces the instructor names from the Excel file for a course code. These rules apply to every semester you generate.
 
 ## Preview locally
 

@@ -16,6 +16,12 @@ Arguments:
 The script only rewrites catalog.js. Rich course pages (highlights, stories,
 photos, flyers, syllabi) live in data/<semester-id>/details.js and are never
 touched by this script.
+
+tools/catalog_rules.json (optional) is applied every time the script runs:
+    "exclude"     list of course codes to leave out of the site
+                  (e.g. dissertation advisement, independent study)
+    "instructors" course code -> list of instructor names to show instead of
+                  the names in the Excel file
 """
 import json
 import re
@@ -93,6 +99,11 @@ def main():
         sys.exit(f"Sheet not found: {sheet}\nAvailable sheets: {wb.sheetnames}")
     ws = wb[sheet]
 
+    rules_path = Path(__file__).resolve().parent / "catalog_rules.json"
+    rules = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.exists() else {}
+    exclude = {c.strip().upper() for c in rules.get("exclude", [])}
+    instructor_rules = {k.strip().upper(): v for k, v in rules.get("instructors", {}).items()}
+
     rows = list(ws.iter_rows(values_only=True))
     title = clean(rows[0][0]) if rows and rows[0] else ""
     header_idx = next(i for i, r in enumerate(rows) if r and clean(r[0]) == "Course Code")
@@ -100,12 +111,16 @@ def main():
     col = {name: header.index(name) for name in header if name and name != "Description"}
     desc_cols = [i for i, h in enumerate(header) if h == "Description"]
 
-    courses, seen, warnings = [], set(), []
+    courses, seen, warnings, excluded = [], set(), [], []
     for r in rows[header_idx + 1:]:
         if not r or not clean(r[col["Course Code"]]):
             continue
         code = clean(r[col["Course Code"]])
         sections = split_list(r[col["Section"]])
+        if code.upper() in exclude:
+            excluded.append(f"{code} {'/'.join(sections)}")
+            continue
+        instructors = instructor_rules.get(code.upper()) or split_list(r[col["Instructor"]])
         # The right-most Description column holds the full, current text.
         description = clean(r[desc_cols[-1]]) if desc_cols else ""
         if not description:
@@ -124,7 +139,7 @@ def main():
             "code": code,
             "sections": sections,
             "title": clean(r[col["Course Title"]]),
-            "instructors": split_list(r[col["Instructor"]]),
+            "instructors": instructors,
             "credits": clean(r[col["Credits"]]),
             "schedule": parse_schedule(r[col["Days & Time"]]),
             "format": normalize_format(r[col["Format"]]),
@@ -145,6 +160,8 @@ def main():
         encoding="utf-8",
     )
     print(f"Wrote {len(courses)} courses to {out}")
+    for e in excluded:
+        print("Excluded by catalog_rules.json:", e)
     for w in warnings:
         print("WARNING:", w)
 

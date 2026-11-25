@@ -30,32 +30,6 @@ window.MSTU.catalogs["2027-spring"] = {
       "description": "This course explores how technology is currently used in our schools and how technology can be used more effectively as a catalyst for larger school reform efforts. Participants will examine some of the institutional forces shaping the integration of technology into our schools and some of the institutional change theories that influence these forces to address the question: What can technology contribute to school improvement and how can we facilitate those changes?"
     },
     {
-      "id": "mstu-8900-002",
-      "key": "MSTU 8900-002",
-      "code": "MSTU 8900",
-      "sections": [
-        "002",
-        "003",
-        "004"
-      ],
-      "title": "Dissertation advisement",
-      "instructors": [
-        "TBA.L Vasudevan",
-        "E Meier"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "TBA",
-      "formatLabel": "TBA",
-      "location": "GDH 273B",
-      "description": "Advisement on doctoral dissertations. Fee to equal 3 points at current tuition rate for each term. See section in this bulletin on Continuous Registration for Ed.D. degree."
-    },
-    {
       "id": "mstu-4016-002",
       "key": "MSTU 4016-002",
       "code": "MSTU 4016",
@@ -355,51 +329,6 @@ window.MSTU.catalogs["2027-spring"] = {
       "formatLabel": "In-Person (every other week)",
       "location": "TH 136 / MY 130",
       "description": "Special Dates: 01/22, 02/05, 02/19, 03/05, 03/26, 04/09, 04/23, 05/07.\nThis capstone seminar supports students in the final semester of the TML M.A. or Ed.M. program as they complete the Integrative Project (IP), a collaborative, student-driven inquiry that brings together theory, design, and practice. Grounded in relevant research or design frameworks, the IP explores authentic problems and leads to meaningful outcomes such as interactive media, research-informed prototypes, conceptual frameworks, or other creative artifacts. The course provides structure and community through readings, weekly milestones, peer feedback, and faculty guidance, helping students progress through key stages of the IP process: exploration, grounding, development, and sharing. Note: Students enrolled in this seminar for 0 or 1 credit are considered full-time and do not need to apply for Reduced Course Load (RCL)."
-    },
-    {
-      "id": "mstu-4901-001",
-      "key": "MSTU 4901-001",
-      "code": "MSTU 4901",
-      "sections": [
-        "001",
-        "002",
-        "003",
-        "004",
-        "007",
-        "009",
-        "011",
-        "017",
-        "018",
-        "019",
-        "020",
-        "021"
-      ],
-      "title": "Research and Independent Study",
-      "instructors": [
-        "STAFF",
-        "J Kuwata",
-        "L Vasudevan",
-        "E Meier",
-        "L Vogelstein",
-        "J Shim",
-        "M Khreiche",
-        "Faculty-Staff",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein",
-        "J Lee"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "TBA",
-      "formatLabel": "TBA",
-      "location": "GDH 273B",
-      "description": "Permission required. For master's students only. Students propose a program of independent research or project development to a faculty member. Students in their first term of study are generally not accepted. Conference hours are arranged."
     },
     {
       "id": "mstu-5000-001",
@@ -736,38 +665,6 @@ window.MSTU.catalogs["2027-spring"] = {
       "description": "Special Topic: Scholarly Practice and Professional Identity. This doctoral seminar prepares students for careers in the academy through a cohort-based, interdisciplinary model. Topics include developing a research agenda, publishing and conference participation, teaching and curriculum development, the academic job market, and sustaining work-life balance in scholarly life. Open to doctoral students across programs, the course emphasizes professional identity development and peer community-building alongside practical skill acquisition."
     },
     {
-      "id": "mstu-6201-002",
-      "key": "MSTU 6201-002",
-      "code": "MSTU 6201",
-      "sections": [
-        "002",
-        "004",
-        "017",
-        "018",
-        "019",
-        "020"
-      ],
-      "title": "Advanced Fieldwork",
-      "instructors": [
-        "J Kuwata",
-        "E Meier",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "GDH 539",
-      "description": "Permission required. Extended opportunities for students who have completed MSTU 5200."
-    },
-    {
       "id": "mstu-6401-002",
       "key": "MSTU 6401-002",
       "code": "MSTU 6401",
@@ -782,12 +679,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Internship Seminar",
       "instructors": [
-        "J Kuwata",
-        "L Vasudevan",
-        "E Meier",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein"
+        "M Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -825,124 +717,6 @@ window.MSTU.catalogs["2027-spring"] = {
       "formatLabel": "In-Person",
       "location": "GDH 539",
       "description": "Continuous participation required of certified doctoral students. Discussion of critical issues, reading of key works, formal proposal of dissertation topics, presentation of work in progress, and conversations with leaders in the field."
-    },
-    {
-      "id": "mstu-6901-001",
-      "key": "MSTU 6901-001",
-      "code": "MSTU 6901",
-      "sections": [
-        "001",
-        "002",
-        "004",
-        "007",
-        "009",
-        "011",
-        "017",
-        "018",
-        "019",
-        "020",
-        "021"
-      ],
-      "title": "Research and Independent Study in Technology, Media & Learning",
-      "instructors": [
-        "Staff",
-        "J Kuwata",
-        "E Meier",
-        "L Vogelstein",
-        "J Shim",
-        "M Khreiche",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein",
-        "J Lee"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "ZB 418",
-      "description": "Permission required. For doctoral students only. The participating student will propose a program of independent research or project development to a faculty member. Students in their first term of study are generally not accepted."
-    },
-    {
-      "id": "mstu-7501-001",
-      "key": "MSTU 7501-001",
-      "code": "MSTU 7501",
-      "sections": [
-        "001",
-        "002",
-        "003",
-        "004",
-        "007",
-        "017",
-        "018",
-        "019",
-        "020"
-      ],
-      "title": "Dissertation seminar",
-      "instructors": [
-        "Staff",
-        "J Kuwata",
-        "L Vasudevan",
-        "E Meier",
-        "L Vogelstein",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "GDH 539",
-      "description": "Ed.D. students only.\nPermission required. Presentation of dissertation proposal for approval by a sponsoring committee. Student arranges one two-hour meeting with his or her sponsoring committee."
-    },
-    {
-      "id": "mstu-8900-001",
-      "key": "MSTU 8900-001",
-      "code": "MSTU 8900",
-      "sections": [
-        "001",
-        "002",
-        "003",
-        "004",
-        "006",
-        "018",
-        "019",
-        "020",
-        "021"
-      ],
-      "title": "Dissertation advisement",
-      "instructors": [
-        "Staff",
-        "J Kuwata",
-        "L Vasudevan",
-        "E Meier",
-        "L Vogelstein",
-        "N Holbert",
-        "I Literat",
-        "Faculty-Staff"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [],
-        "time": "TBA",
-        "label": "TBA",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "ZB 418",
-      "description": "Advisement on doctoral dissertations. Fee to equal 3 points at current tuition rate for each term. See section in this bulletin on Continuous Registration for Ed.D. degree."
     }
   ]
 };
