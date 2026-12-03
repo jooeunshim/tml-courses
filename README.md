@@ -35,7 +35,7 @@ The script uses the right-most **Description** column of the sheet and prints a 
 
 ## Hide a course or change its instructor
 
-Edit `tools/catalog_rules.json`, then re-run the script. `exclude` lists course codes that should not appear on the site (dissertation advisement, independent study, and so on). `instructors` replaces the instructor names from the Excel file for a course code. These rules apply to every semester you generate.
+Edit `tools/catalog_rules.json`, then re-run the script. `exclude` lists course codes that should not appear on the site (dissertation advisement, independent study, and so on). `overrides` replaces values from the Excel file, keyed by course code (`"MSTU 6401"`, all sections) or by code and first section (`"MSTU 5199-W1"`, one row). You can override `sections`, `instructors`, `credits`, `format`, `location`, and `schedule` (a list of lines). These rules apply to every semester you generate.
 
 ## Preview locally
 

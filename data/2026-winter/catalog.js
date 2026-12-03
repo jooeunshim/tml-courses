@@ -65,19 +65,13 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "credits": "3",
       "schedule": {
-        "days": [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri"
-        ],
-        "time": "9:00 am to 5:00 pm",
-        "label": "Mon/Tue/Wed/Thu/Fri 9:00 am to 5:00 pm",
+        "days": [],
+        "time": "Mon to Fri, Jan 4 to 8 and Jan 11 to 15, 2027",
+        "label": "Mon to Fri, Jan 4 to 8 and Jan 11 to 15, 2027\n9:30 am to 4:00 pm\nOptional open lab 4:00 to 5:00 pm",
         "note": ""
       },
-      "format": "TBA",
-      "formatLabel": "",
+      "format": "In-Person",
+      "formatLabel": "In-Person",
       "location": "GDH 453",
       "description": "Special Topic: Making with AI: Designing Learning Technologies with Artificial Intelligence. This course meets: Monday to Friday, January 4–8 and January 11–15, 2027, 9:30am–4:00pm, with optional open lab 4:00–5:00pm.",
       "syllabusUrl": ""

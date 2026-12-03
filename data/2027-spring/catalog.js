@@ -311,8 +311,8 @@ window.MSTU.catalogs["2027-spring"] = {
         "label": "Thu 5:10 to 6:50 pm",
         "note": ""
       },
-      "format": "TBA",
-      "formatLabel": "TBA",
+      "format": "In-Person",
+      "formatLabel": "In-Person",
       "location": "TH 510",
       "description": "Restricted to students in TETS and TETT majors.\nThe Technology Specialists student practicum supports the school practicum experiences through readings and weekly classes focused on key issues: addressing diversity, classroom project design, technology integration, and professional development. The Practicum provides an opportunity to reflect on classroom experiences, to design technology-integrated projects, and to match the unique skills of each candidate with the unique demands of each placement.",
       "syllabusUrl": ""
@@ -656,17 +656,11 @@ window.MSTU.catalogs["2027-spring"] = {
       "syllabusUrl": ""
     },
     {
-      "id": "mstu-6401-002",
-      "key": "MSTU 6401-002",
+      "id": "mstu-6401-001",
+      "key": "MSTU 6401-001",
       "code": "MSTU 6401",
       "sections": [
-        "002",
-        "003",
-        "004",
-        "017",
-        "018",
-        "019",
-        "020"
+        "001"
       ],
       "title": "Internship Seminar",
       "instructors": [

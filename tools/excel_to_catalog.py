@@ -18,10 +18,12 @@ photos, flyers, syllabi) live in data/<semester-id>/details.js and are never
 touched by this script.
 
 tools/catalog_rules.json (optional) is applied every time the script runs:
-    "exclude"     list of course codes to leave out of the site
-                  (e.g. dissertation advisement, independent study)
-    "instructors" course code -> list of instructor names to show instead of
-                  the names in the Excel file
+    "exclude"    list of course codes to leave out of the site
+                 (e.g. dissertation advisement, independent study)
+    "overrides"  values that replace what the Excel file says, keyed by course
+                 code ("MSTU 6401", all sections) or by code and first section
+                 ("MSTU 5199-W1", one row). Fields: sections, instructors,
+                 credits, format, location, schedule (list of lines).
 """
 import json
 import re
@@ -106,7 +108,7 @@ def main():
     rules_path = Path(__file__).resolve().parent / "catalog_rules.json"
     rules = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.exists() else {}
     exclude = {c.strip().upper() for c in rules.get("exclude", [])}
-    instructor_rules = {k.strip().upper(): v for k, v in rules.get("instructors", {}).items()}
+    overrides = {k.strip().upper(): v for k, v in rules.get("overrides", {}).items()}
 
     rows = list(ws.iter_rows(values_only=True))
     title = clean(rows[0][0]) if rows and rows[0] else ""
@@ -125,12 +127,22 @@ def main():
         if code.upper() in exclude:
             excluded.append(f"{code} {'/'.join(sections)}")
             continue
-        instructors = instructor_rules.get(code.upper()) or split_list(r[col["Instructor"]])
+        ov = {}
+        ov.update(overrides.get(code.upper(), {}))
+        ov.update(overrides.get(f"{code}-{sections[0] if sections else ''}".upper(), {}))
+        sections = [str(x) for x in ov.get("sections", sections)]
+        instructors = ov.get("instructors") or split_list(r[col["Instructor"]])
+        format_raw = ov.get("format", r[col["Format"]])
+        if "schedule" in ov:
+            lines = [str(x) for x in ov["schedule"]]
+            schedule = {"days": [], "time": lines[0] if lines else "TBA", "label": "\n".join(lines), "note": ""}
+        else:
+            schedule = parse_schedule(r[col["Days & Time"]])
         # The right-most Description column holds the full, current text.
         description = clean(r[desc_cols[-1]]) if desc_cols else ""
         if not description:
             warnings.append(f"{code} {'/'.join(sections)}: no description in the right-most Description column")
-        location = clean(r[col["Location"]])
+        location = clean(ov.get("location", r[col["Location"]]))
         if location.upper() == "ONLINE ONLINE":
             location = "Online"
         slug = re.sub(r"[^a-z0-9]+", "-", f"{code} {sections[0] if sections else ''}".lower()).strip("-")
@@ -145,10 +157,10 @@ def main():
             "sections": sections,
             "title": clean(r[col["Course Title"]]),
             "instructors": instructors,
-            "credits": clean(r[col["Credits"]]),
-            "schedule": parse_schedule(r[col["Days & Time"]]),
-            "format": normalize_format(r[col["Format"]]),
-            "formatLabel": clean(r[col["Format"]]).replace("\n", " "),
+            "credits": clean(ov.get("credits", r[col["Credits"]])),
+            "schedule": schedule,
+            "format": normalize_format(format_raw),
+            "formatLabel": clean(format_raw).replace("\n", " "),
             "location": location,
             "description": description,
             # Optional "Syllabus" column in the Excel file: a link to a PDF or document.

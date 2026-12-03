@@ -1,5 +1,5 @@
 {
-  "_about": "Rules applied every time excel_to_catalog.py runs. 'exclude' lists course codes to leave off the site. 'instructors' replaces the instructor names from the Excel file for a course code.",
+  "_about": "Rules applied every time excel_to_catalog.py runs, for every semester. 'exclude' lists course codes to leave off the site. 'overrides' replaces values from the Excel file: key by course code (all sections, e.g. 'MSTU 6401') or by code and first section (one row, e.g. 'MSTU 5199-W1'). Fields: sections, instructors, credits, format, location, schedule (a list of lines shown as written).",
   "exclude": [
     "MSTU 4901",
     "MSTU 5201",
@@ -8,9 +8,25 @@
     "MSTU 7501",
     "MSTU 8900"
   ],
-  "instructors": {
-    "MSTU 6401": [
-      "M Khreiche"
-    ]
+  "overrides": {
+    "MSTU 6401": {
+      "sections": [
+        "001"
+      ],
+      "instructors": [
+        "M Khreiche"
+      ]
+    },
+    "MSTU 4700": {
+      "format": "In-Person"
+    },
+    "MSTU 5199-W1": {
+      "format": "In-Person",
+      "schedule": [
+        "Mon to Fri, Jan 4 to 8 and Jan 11 to 15, 2027",
+        "9:30 am to 4:00 pm",
+        "Optional open lab 4:00 to 5:00 pm"
+      ]
+    }
   }
 }
