@@ -11,8 +11,11 @@
   const DAY_ORDER = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
   const FORMATS = ["In-Person", "Online", "Hybrid", "TBA"];
 
+  const DEFAULT_SEMESTER = SITE.semesters.some(s => s.id === SITE.defaultSemester)
+    ? SITE.defaultSemester : SITE.semesters[0].id;
+
   const state = {
-    semester: SITE.semesters[0].id,
+    semester: DEFAULT_SEMESTER,
     tab: "table",
     courseId: null,
     q: "",
@@ -70,9 +73,15 @@
     if (c.sections.length > 3) return `${c.sections.length} sections`;
     return c.sections.length > 1 ? `Sections ${c.sections.join(", ")}` : `Section ${c.sections[0] || ""}`;
   }
+  function syllabusOf(c) {
+    const d = c.details || {};
+    if (d.syllabus && d.syllabus.url) return d.syllabus;
+    if (c.syllabusUrl) return { url: c.syllabusUrl, label: "View syllabus" };
+    return null;
+  }
   function hasPage(c) {
     const d = c.details;
-    return !!(d && ((d.highlights && d.highlights.length) || (d.stories && d.stories.length) || d.syllabus || d.flyer));
+    return !!(d && ((d.highlights && d.highlights.length) || (d.stories && d.stories.length) || (d.syllabus && d.syllabus.url) || d.flyer));
   }
   function timeValue(c) {
     const day = c.schedule.days.length ? DAY_ORDER[c.schedule.days[0]] || 9 : 9;
@@ -198,7 +207,7 @@
         const d = c.details || {};
         const flags = [
           hasPage(c) ? "Course page" : "",
-          d.syllabus ? "Syllabus" : "",
+          syllabusOf(c) ? "Syllabus" : "",
           d.flyer ? "Flyer" : "",
           d.stories && d.stories.length ? "Stories" : ""
         ].filter(Boolean);
@@ -208,7 +217,7 @@
             ${flags.length ? `<div class="page-flags">${flags.map(f => `<span class="flag">${f}</span>`).join("")}</div>` : ""}</td>
           <td class="instr" data-label="Instructor">${esc(instructorText(c))}</td>
           <td class="nowrap" data-label="Credits">${esc(c.credits)}</td>
-          <td class="nowrap" data-label="When">${esc(c.schedule.label)}${c.schedule.note ? `<br><span class="muted">${esc(c.schedule.note)}</span>` : ""}</td>
+          <td class="when" data-label="When">${esc(c.schedule.label)}${c.schedule.note ? `<br><span class="muted">${esc(c.schedule.note)}</span>` : ""}</td>
           <td data-label="Format"><span class="badge ${slugFormat(c.format)}">${esc(c.formatLabel || c.format)}</span></td>
           <td class="nowrap" data-label="Location">${esc(c.location)}</td>
         </tr>`;
@@ -299,7 +308,7 @@
     const facts = [
       ["Instructor", instructorHtml, true],
       ["Credits", esc(c.credits)],
-      ["Day & Time", esc(c.schedule.label) + (c.schedule.note ? ` <span class="muted">(${esc(c.schedule.note)})</span>` : "")],
+      ["Day & Time", esc(c.schedule.label).replace(/\n/g, "<br>") + (c.schedule.note ? ` <span class="muted">(${esc(c.schedule.note)})</span>` : "")],
       d.dates ? ["Dates", esc(d.dates)] : null,
       ["Format", esc(c.formatLabel || c.format)],
       ["Location", esc(c.location)],
@@ -308,6 +317,7 @@
 
     const flyerImg = d.flyer && d.flyer.image;
     const flyerPdf = d.flyer && d.flyer.pdf;
+    const syl = syllabusOf(c);
 
     view.innerHTML = `
       <div class="crumbs">
@@ -323,9 +333,9 @@
             ${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
           </dl>
           <div class="actions">
-            ${d.syllabus && d.syllabus.url ? `<a class="btn primary" href="${esc(d.syllabus.url)}" target="_blank" rel="noopener">
+            ${syl ? `<a class="btn primary" href="${esc(syl.url)}" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
-              ${esc(d.syllabus.label || "View syllabus")}</a>` : ""}
+              ${esc(syl.label || "View syllabus")}</a>` : ""}
             ${flyerImg || flyerPdf ? `<a class="btn ghost" href="${flyerImg ? "#flyer" : esc(flyerPdf)}" ${flyerImg ? 'data-scroll="flyer"' : 'target="_blank" rel="noopener"'}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
               Course flyer</a>` : ""}
@@ -434,7 +444,7 @@
   // ---------- Router ----------
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-    const sem = SITE.semesters.find(s => s.id === parts[0]) ? parts[0] : SITE.semesters[0].id;
+    const sem = SITE.semesters.find(s => s.id === parts[0]) ? parts[0] : DEFAULT_SEMESTER;
     const tab = parts[1] === "courses" ? "courses" : "table";
     const id = tab === "courses" ? parts[2] || null : null;
     const changedPage = state.semester !== sem || state.tab !== tab || state.courseId !== id;

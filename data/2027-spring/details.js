@@ -8,7 +8,10 @@
 //   dates          : class meeting dates
 //   tagline        : one line shown under the course title
 //   cover          : image shown at the top of the course page
-//   syllabus       : { url, label }   link to a syllabus (Google Doc, PDF in the repo, etc.)
+//   syllabus       : { url, label }   link to a syllabus. For a PDF, upload it to assets/files/
+//                    and use a relative path, e.g. { url: "assets/files/mstu-4088-syllabus.pdf" }.
+//                    A Google Doc or any other link works the same way. If the Excel catalog has
+//                    a Syllabus column, that link is used when this field is left out.
 //   flyer          : { image, pdf }   flyer image shown on the page, optional PDF download
 //   highlights     : [ { title, text } ]
 //   stories        : [ { title, term, text, photos: [ { src, alt, caption } ] } ]
@@ -26,7 +29,7 @@ window.MSTU.details["2027-spring"] = {
 
     syllabus: {
       url: "https://docs.google.com/document/d/15AA1cgzM5kKWqnlDvfJFKwRoEq-H-GhZWLjohnKQBOg/edit?usp=sharing",
-      label: "View syllabus (Google Doc)"
+      label: "View syllabus"
     },
 
     // flyer: { image: "assets/img/courses/mstu-4088/flyer.png", pdf: "assets/files/mstu-4088-flyer.pdf" },

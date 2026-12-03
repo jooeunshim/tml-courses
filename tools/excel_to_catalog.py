@@ -56,6 +56,7 @@ def fmt_time(t):
 
 
 def parse_schedule(raw):
+    raw_original = raw
     raw = clean(raw)
     note = ""
     if "\n" in raw or "(" in raw:
@@ -67,7 +68,10 @@ def parse_schedule(raw):
         return {"days": [], "time": "TBA", "label": "TBA", "note": note}
     m = re.match(r"([MTWRFSU]+)\s+(.+)", raw)
     if not m:
-        return {"days": [], "time": raw, "label": raw, "note": note}
+        # Date lists such as "01/11,12,14,15,16 / 1:00 pm-4:00 pm" (winter sessions):
+        # keep the text as written, one line per line in the Excel cell.
+        lines = [ln.strip() for ln in clean(raw_original).split("\n") if ln.strip()]
+        return {"days": [], "time": raw, "label": "\n".join(lines), "note": note}
     days = [DAY_NAMES.get(d, d) for d in m.group(1)]
     times = m.group(2).split("-")
     if len(times) == 2:
@@ -110,6 +114,7 @@ def main():
     header = [clean(h) for h in rows[header_idx]]
     col = {name: header.index(name) for name in header if name and name != "Description"}
     desc_cols = [i for i, h in enumerate(header) if h == "Description"]
+    syl_col = col.get("Syllabus")
 
     courses, seen, warnings, excluded = [], set(), [], []
     for r in rows[header_idx + 1:]:
@@ -146,6 +151,9 @@ def main():
             "formatLabel": clean(r[col["Format"]]).replace("\n", " "),
             "location": location,
             "description": description,
+            # Optional "Syllabus" column in the Excel file: a link to a PDF or document.
+            # A syllabus set in details.js takes priority over this one.
+            "syllabusUrl": clean(r[syl_col]) if syl_col is not None and syl_col < len(r) else "",
         })
 
     out = Path(__file__).resolve().parent.parent / "data" / semester_id / "catalog.js"

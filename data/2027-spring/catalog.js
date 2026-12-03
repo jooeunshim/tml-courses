@@ -27,7 +27,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "Online",
       "formatLabel": "Online",
       "location": "Online",
-      "description": "This course explores how technology is currently used in our schools and how technology can be used more effectively as a catalyst for larger school reform efforts. Participants will examine some of the institutional forces shaping the integration of technology into our schools and some of the institutional change theories that influence these forces to address the question: What can technology contribute to school improvement and how can we facilitate those changes?"
+      "description": "This course explores how technology is currently used in our schools and how technology can be used more effectively as a catalyst for larger school reform efforts. Participants will examine some of the institutional forces shaping the integration of technology into our schools and some of the institutional change theories that influence these forces to address the question: What can technology contribute to school improvement and how can we facilitate those changes?",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4016-002",
@@ -52,7 +53,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 363",
-      "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests."
+      "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4020-001",
@@ -77,7 +79,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 361",
-      "description": "Examines social communicative practices as synergistic; how space, time, and social networks evolve and interact; and what this implies for the design and use of technology."
+      "description": "Examines social communicative practices as synergistic; how space, time, and social networks evolve and interact; and what this implies for the design and use of technology.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4028-001",
@@ -102,7 +105,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 453",
-      "description": "This course examines the relationship between technology, culture and society, with a particular emphasis on new and emerging media. Course readings include sources both popular and academic, theoretical and empirical, contemporary and non-contemporary, optimistic and skeptical, thus representing a wide variety of perspectives regarding the relationship between technology and culture."
+      "description": "This course examines the relationship between technology, culture and society, with a particular emphasis on new and emerging media. Course readings include sources both popular and academic, theoretical and empirical, contemporary and non-contemporary, optimistic and skeptical, thus representing a wide variety of perspectives regarding the relationship between technology and culture.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4029-001",
@@ -128,7 +132,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 361",
-      "description": "For educators involved in the planning, implementation, and maintenance at the building/campus level. Students learn how to apply educational technology to achieve educational objectives and to manage interpersonal relations in the process."
+      "description": "For educators involved in the planning, implementation, and maintenance at the building/campus level. Students learn how to apply educational technology to achieve educational objectives and to manage interpersonal relations in the process.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4031-001",
@@ -153,7 +158,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 453",
-      "description": "Course fees are for supporting software, services, hardware.\nThis course offers a foundational experience in computational thinking, modeling, and representational design, oriented toward students from diverse disciplinary backgrounds. Rather than beginning with programming syntax, the course centers on the broader question of how we make sense of the world—and how we can represent that sense computationally. Students explore how ideas, systems, and phenomena can be translated into structured computational forms across domains such as games, learning tools, data visualization, and AI-driven experiences."
+      "description": "Course fees are for supporting software, services, hardware.\nThis course offers a foundational experience in computational thinking, modeling, and representational design, oriented toward students from diverse disciplinary backgrounds. Rather than beginning with programming syntax, the course centers on the broader question of how we make sense of the world—and how we can represent that sense computationally. Students explore how ideas, systems, and phenomena can be translated into structured computational forms across domains such as games, learning tools, data visualization, and AI-driven experiences.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4039-001",
@@ -178,7 +184,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "Online",
       "formatLabel": "Online",
       "location": "GDH 453",
-      "description": "Online synchronous\nProvides students with tools they will need to understand, analyze, and build games. Focus is on gaining an understanding of rules, interactivity, play, social interaction, and all other factors that go into making an innovative and fun game. Primary focus is on the basic language of games: game play and game design. Course also addresses games from an educational perspective."
+      "description": "Online synchronous\nProvides students with tools they will need to understand, analyze, and build games. Focus is on gaining an understanding of rules, interactivity, play, social interaction, and all other factors that go into making an innovative and fun game. Primary focus is on the basic language of games: game play and game design. Course also addresses games from an educational perspective.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4083-001",
@@ -203,7 +210,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "Online",
       "formatLabel": "Online",
       "location": "GDH 277",
-      "description": "Restricted to Master students only.\nThis course explores the design of learning experiences through both traditional instructional design and human-centered design approaches. Emphasizing theory-informed and inquiry-driven practice, the course introduces students to a range of models, methods, and perspectives drawn from the learning sciences. Through case studies, critique, and applied project work, students engage in the full design cycle—from defining learning problems to prototyping and refining solutions. Key themes include design reasoning, conceptual clarity, ethical considerations, and responsiveness to diverse learning contexts."
+      "description": "Restricted to Master students only.\nThis course explores the design of learning experiences through both traditional instructional design and human-centered design approaches. Emphasizing theory-informed and inquiry-driven practice, the course introduces students to a range of models, methods, and perspectives drawn from the learning sciences. Through case studies, critique, and applied project work, students engage in the full design cycle—from defining learning problems to prototyping and refining solutions. Key themes include design reasoning, conceptual clarity, ethical considerations, and responsiveness to diverse learning contexts.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4088-001",
@@ -228,7 +236,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "How do people learn? And how can we use technology to create experiences that make learning easier? The Learning Sciences is an interdisciplinary field that aims to address these questions by studying how people think, act, and learn in context throughout their lives. Learning scientists recognize that the complexity and messiness of the world is fundamentally part of the thinking and learning process. Consequently, rather than work to remove so-called “confounds” by placing learners in highly controlled and sterile settings, learning scientists do their work in the places where people live, work, and play such as the classrooms, the office, museums, at home, on the playground, or wherever. In this course we will read and discuss theoretical and empirical research to examine the foundations of the Learning Sciences and to dig deep into the cognitive, social, cultural, and design strands that make up the field. We will also discuss key methodological considerations for studying learning in context, and technological design techniques for building powerful environments and tools for learning."
+      "description": "How do people learn? And how can we use technology to create experiences that make learning easier? The Learning Sciences is an interdisciplinary field that aims to address these questions by studying how people think, act, and learn in context throughout their lives. Learning scientists recognize that the complexity and messiness of the world is fundamentally part of the thinking and learning process. Consequently, rather than work to remove so-called “confounds” by placing learners in highly controlled and sterile settings, learning scientists do their work in the places where people live, work, and play such as the classrooms, the office, museums, at home, on the playground, or wherever. In this course we will read and discuss theoretical and empirical research to examine the foundations of the Learning Sciences and to dig deep into the cognitive, social, cultural, and design strands that make up the field. We will also discuss key methodological considerations for studying learning in context, and technological design techniques for building powerful environments and tools for learning.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4088-002",
@@ -253,7 +262,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "How do people learn? And how can we use technology to create experiences that make learning easier? The Learning Sciences is an interdisciplinary field that aims to address these questions by studying how people think, act, and learn in context throughout their lives. Learning scientists recognize that the complexity and messiness of the world is fundamentally part of the thinking and learning process. Consequently, rather than work to remove so-called “confounds” by placing learners in highly controlled and sterile settings, learning scientists do their work in the places where people live, work, and play such as the classrooms, the office, museums, at home, on the playground, or wherever. In this course we will read and discuss theoretical and empirical research to examine the foundations of the Learning Sciences and to dig deep into the cognitive, social, cultural, and design strands that make up the field. We will also discuss key methodological considerations for studying learning in context, and technological design techniques for building powerful environments and tools for learning."
+      "description": "How do people learn? And how can we use technology to create experiences that make learning easier? The Learning Sciences is an interdisciplinary field that aims to address these questions by studying how people think, act, and learn in context throughout their lives. Learning scientists recognize that the complexity and messiness of the world is fundamentally part of the thinking and learning process. Consequently, rather than work to remove so-called “confounds” by placing learners in highly controlled and sterile settings, learning scientists do their work in the places where people live, work, and play such as the classrooms, the office, museums, at home, on the playground, or wherever. In this course we will read and discuss theoretical and empirical research to examine the foundations of the Learning Sciences and to dig deep into the cognitive, social, cultural, and design strands that make up the field. We will also discuss key methodological considerations for studying learning in context, and technological design techniques for building powerful environments and tools for learning.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4133-001",
@@ -278,7 +288,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 361",
-      "description": "This course explores ideas about cognition and knowledge representation and how they relate to the use of computers in instruction. Students select a subject area, learn to represent knowledge from it so that it can be implemented in a computer instructional system, and use the knowledge representation to characterize the cognitive prerequisites and consequences of learning to use computers."
+      "description": "This course explores ideas about cognition and knowledge representation and how they relate to the use of computers in instruction. Students select a subject area, learn to represent knowledge from it so that it can be implemented in a computer instructional system, and use the knowledge representation to characterize the cognitive prerequisites and consequences of learning to use computers.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4700-001",
@@ -303,7 +314,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "TBA",
       "formatLabel": "TBA",
       "location": "TH 510",
-      "description": "Restricted to students in TETS and TETT majors.\nThe Technology Specialists student practicum supports the school practicum experiences through readings and weekly classes focused on key issues: addressing diversity, classroom project design, technology integration, and professional development. The Practicum provides an opportunity to reflect on classroom experiences, to design technology-integrated projects, and to match the unique skills of each candidate with the unique demands of each placement."
+      "description": "Restricted to students in TETS and TETT majors.\nThe Technology Specialists student practicum supports the school practicum experiences through readings and weekly classes focused on key issues: addressing diversity, classroom project design, technology integration, and professional development. The Practicum provides an opportunity to reflect on classroom experiences, to design technology-integrated projects, and to match the unique skills of each candidate with the unique demands of each placement.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-4900-001",
@@ -328,7 +340,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person (every other week)",
       "location": "TH 136 / MY 130",
-      "description": "Special Dates: 01/22, 02/05, 02/19, 03/05, 03/26, 04/09, 04/23, 05/07.\nThis capstone seminar supports students in the final semester of the TML M.A. or Ed.M. program as they complete the Integrative Project (IP), a collaborative, student-driven inquiry that brings together theory, design, and practice. Grounded in relevant research or design frameworks, the IP explores authentic problems and leads to meaningful outcomes such as interactive media, research-informed prototypes, conceptual frameworks, or other creative artifacts. The course provides structure and community through readings, weekly milestones, peer feedback, and faculty guidance, helping students progress through key stages of the IP process: exploration, grounding, development, and sharing. Note: Students enrolled in this seminar for 0 or 1 credit are considered full-time and do not need to apply for Reduced Course Load (RCL)."
+      "description": "Special Dates: 01/22, 02/05, 02/19, 03/05, 03/26, 04/09, 04/23, 05/07.\nThis capstone seminar supports students in the final semester of the TML M.A. or Ed.M. program as they complete the Integrative Project (IP), a collaborative, student-driven inquiry that brings together theory, design, and practice. Grounded in relevant research or design frameworks, the IP explores authentic problems and leads to meaningful outcomes such as interactive media, research-informed prototypes, conceptual frameworks, or other creative artifacts. The course provides structure and community through readings, weekly milestones, peer feedback, and faculty guidance, helping students progress through key stages of the IP process: exploration, grounding, development, and sharing. Note: Students enrolled in this seminar for 0 or 1 credit are considered full-time and do not need to apply for Reduced Course Load (RCL).",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5000-001",
@@ -353,7 +366,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "TH 136 / MY 130",
-      "description": "Explores possibilities and issues pertaining to virtual reality, augmented reality, XR, games and other related immersive computing technologies for education and social impact. Students participate in design activities, readings and theoretical discussions on identity, empathy, social presence and other relevant topics."
+      "description": "Explores possibilities and issues pertaining to virtual reality, augmented reality, XR, games and other related immersive computing technologies for education and social impact. Students participate in design activities, readings and theoretical discussions on identity, empathy, social presence and other relevant topics.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5002-001",
@@ -378,7 +392,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "In this course, we consider the cultural implications of media and technologies for education by pairing theoretical frameworks with case studies and other examples of empirical research."
+      "description": "In this course, we consider the cultural implications of media and technologies for education by pairing theoretical frameworks with case studies and other examples of empirical research.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5008-001",
@@ -403,7 +418,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "TH 136 / MY 130",
-      "description": "We all like to play. But is play just about frivolous fun? Is it just for kids? And is it always good and healthy? In this course we dig into the relationship between play and learning; examine how materials, media, and technology mediate our play; and explore techniques and practices to design for play. Course activities will involve empirical and theoretical readings on play, sharing and engaging in a wide range of play experiences, and collaboratively developing a public play experience."
+      "description": "We all like to play. But is play just about frivolous fun? Is it just for kids? And is it always good and healthy? In this course we dig into the relationship between play and learning; examine how materials, media, and technology mediate our play; and explore techniques and practices to design for play. Course activities will involve empirical and theoretical readings on play, sharing and engaging in a wide range of play experiences, and collaboratively developing a public play experience.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5010-001",
@@ -428,7 +444,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "Course fee is for supporting software, services, hardware.\nThis course examines how humans learn with and through technological artifacts such as intelligent agents, generative AI tools, and interactive media. Students explore cognitive, social, and design perspectives on how technology shapes learning, creativity, and knowledge construction. Emphasis is placed on the learning effects on the human partner and on applying theoretical frameworks to analyze or prototype human–technology learning interactions."
+      "description": "Course fee is for supporting software, services, hardware.\nThis course examines how humans learn with and through technological artifacts such as intelligent agents, generative AI tools, and interactive media. Students explore cognitive, social, and design perspectives on how technology shapes learning, creativity, and knowledge construction. Emphasis is placed on the learning effects on the human partner and on applying theoretical frameworks to analyze or prototype human–technology learning interactions.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5015-001",
@@ -453,7 +470,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "TH 136 / MY 130",
-      "description": "This seminar-based course features an in-depth exploration of a range of research topics related to games and game-like learning technologies, especially tailored for students currently involved in game design or those who are interested in pursuing a design or research project in the area. It provides a forum for students to present, receive feedback, and make progress on new or existing research projects, with a focus on writing and publication."
+      "description": "This seminar-based course features an in-depth exploration of a range of research topics related to games and game-like learning technologies, especially tailored for students currently involved in game design or those who are interested in pursuing a design or research project in the area. It provides a forum for students to present, receive feedback, and make progress on new or existing research projects, with a focus on writing and publication.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5033-001",
@@ -478,7 +496,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "Online",
       "formatLabel": "Online",
       "location": "GDH 539",
-      "description": "This course will examine current technology policy issues confronting schools at the federal, state, and local level. Students will explore existing policy in three critical areas: digital capacity, digital content, and digital use. Within these categories, students will discuss key questions, identify critical policy players, and investigate various perspectives related to various policy dilemmas."
+      "description": "This course will examine current technology policy issues confronting schools at the federal, state, and local level. Students will explore existing policy in three critical areas: digital capacity, digital content, and digital use. Within these categories, students will discuss key questions, identify critical policy players, and investigate various perspectives related to various policy dilemmas.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5199-001",
@@ -503,7 +522,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "TH 136 / MY 130",
-      "description": "Special Topic: Games and Culture: Games as Identity. Examines games as cultural and educational artifacts shaped by power, identity, and values, showing how they reflect social, economic, and gendered contexts- and who gets to design, play, and learn. The course uncovers inequities in production and participation and how games can both reinforce and challenge these hierarchies. Through critical analysis and creative “Material Play” projects, students use game design to imagine more equitable and transformative learning experiences."
+      "description": "Special Topic: Games and Culture: Games as Identity. Examines games as cultural and educational artifacts shaped by power, identity, and values, showing how they reflect social, economic, and gendered contexts- and who gets to design, play, and learn. The course uncovers inequities in production and participation and how games can both reinforce and challenge these hierarchies. Through critical analysis and creative “Material Play” projects, students use game design to imagine more equitable and transformative learning experiences.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5199-002",
@@ -528,7 +548,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "ZB 418",
-      "description": "This course examines visual communication as a cultural, social, and political practice—in addition to the elements of design and aesthetics. Through theory and application, students will build their visual vocabulary and critically engage with visual texts. Implications for education, literacy, and design are drawn. Students will get to study and create a wide range of visuals that include photography, moving image, sequential art, maps, collages, and infographics."
+      "description": "This course examines visual communication as a cultural, social, and political practice—in addition to the elements of design and aesthetics. Through theory and application, students will build their visual vocabulary and critically engage with visual texts. Implications for education, literacy, and design are drawn. Students will get to study and create a wide range of visuals that include photography, moving image, sequential art, maps, collages, and infographics.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5199-003",
@@ -553,41 +574,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "ZB 418",
-      "description": ""
-    },
-    {
-      "id": "mstu-5201-002",
-      "key": "MSTU 5201-002",
-      "code": "MSTU 5201",
-      "sections": [
-        "002",
-        "004",
-        "017",
-        "018",
-        "019",
-        "020"
-      ],
-      "title": "Fieldwork",
-      "instructors": [
-        "J Kuwata",
-        "E Meier",
-        "N Holbert",
-        "I Literat",
-        "P Blikstein"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [
-          "Tue"
-        ],
-        "time": "3:00 to 4:40 pm",
-        "label": "Tue 3:00 to 4:40 pm",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "GDH 539",
-      "description": "Permission required. Opportunity for qualified students, individually or in small groups, to develop and pursue projects in schools, community agencies, business organizations, and communication facilities. Students in their first term of study are generally not accepted. Conference hours are arranged."
+      "description": "",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-5512-001",
@@ -612,7 +600,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "ZB 418",
-      "description": "In recent years, AI has become synonymous with technological change that is said to have the potential to revolutionize or disrupt society. This course addresses three key questions: how did we get here, what are the implications of AI for society, and how can learners best navigate the world coming into view? To address these questions the course examines definitions of AI and tracks its historical rise as a cross-disciplinary research field. The course then turns towards AI’s impacts on various domains, including the environment, work, education, and government. Drawing from readings, lectures, and in-class activities, students design and carry out original research projects, contributing to improved AI literacy."
+      "description": "In recent years, AI has become synonymous with technological change that is said to have the potential to revolutionize or disrupt society. This course addresses three key questions: how did we get here, what are the implications of AI for society, and how can learners best navigate the world coming into view? To address these questions the course examines definitions of AI and tracks its historical rise as a cross-disciplinary research field. The course then turns towards AI’s impacts on various domains, including the environment, work, education, and government. Drawing from readings, lectures, and in-class activities, students design and carry out original research projects, contributing to improved AI literacy.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-6199-001",
@@ -637,7 +626,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "Lynda Barry writes, \"What do ideas look like when they take physical shape?\" This course experiments with form--the ways that multiple modes (both physical and digital) shape our research—from conception to data generation and analysis to the presentation of our ideas. We will explore multimodal texts as a methodological tool, practice multimodality as entry points to inquiry, and incorporate multimodal form in engaging with multiple audiences. Open to doctoral students across programs and departments who have completed an introductory qualitative research course."
+      "description": "Lynda Barry writes, \"What do ideas look like when they take physical shape?\" This course experiments with form--the ways that multiple modes (both physical and digital) shape our research—from conception to data generation and analysis to the presentation of our ideas. We will explore multimodal texts as a methodological tool, practice multimodality as entry points to inquiry, and incorporate multimodal form in engaging with multiple audiences. Open to doctoral students across programs and departments who have completed an introductory qualitative research course.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-6199-002",
@@ -662,7 +652,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "Hybrid",
       "formatLabel": "Hybrid",
       "location": "ZB 418",
-      "description": "Special Topic: Scholarly Practice and Professional Identity. This doctoral seminar prepares students for careers in the academy through a cohort-based, interdisciplinary model. Topics include developing a research agenda, publishing and conference participation, teaching and curriculum development, the academic job market, and sustaining work-life balance in scholarly life. Open to doctoral students across programs, the course emphasizes professional identity development and peer community-building alongside practical skill acquisition."
+      "description": "Special Topic: Scholarly Practice and Professional Identity. This doctoral seminar prepares students for careers in the academy through a cohort-based, interdisciplinary model. Topics include developing a research agenda, publishing and conference participation, teaching and curriculum development, the academic job market, and sustaining work-life balance in scholarly life. Open to doctoral students across programs, the course emphasizes professional identity development and peer community-building alongside practical skill acquisition.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-6401-002",
@@ -691,7 +682,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "ZB 418",
-      "description": "Permission required. Prerequisite: basic courses in the student's specialization, evidence of competence in the internship area, and prior arrangement with cooperating institution. Internship in schools, colleges, Teachers College facilities such as the Microcomputer Resource Center, community agencies, business organizations, and communication facilities. Students in their first term of study are generally not accepted."
+      "description": "Permission required. Prerequisite: basic courses in the student's specialization, evidence of competence in the internship area, and prior arrangement with cooperating institution. Internship in schools, colleges, Teachers College facilities such as the Microcomputer Resource Center, community agencies, business organizations, and communication facilities. Students in their first term of study are generally not accepted.",
+      "syllabusUrl": ""
     },
     {
       "id": "mstu-6601-001",
@@ -716,7 +708,8 @@ window.MSTU.catalogs["2027-spring"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "GDH 539",
-      "description": "Continuous participation required of certified doctoral students. Discussion of critical issues, reading of key works, formal proposal of dissertation topics, presentation of work in progress, and conversations with leaders in the field."
+      "description": "Continuous participation required of certified doctoral students. Discussion of critical issues, reading of key works, formal proposal of dissertation topics, presentation of work in progress, and conversations with leaders in the field.",
+      "syllabusUrl": ""
     }
   ]
 };
