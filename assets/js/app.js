@@ -10,6 +10,7 @@
   const SITE = window.MSTU.site;
   const DAY_ORDER = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
   const FORMATS = ["In-Person", "Online", "Hybrid", "TBA"];
+  const MAX_HIGHLIGHTS = 5; // extra highlights in details.js are not shown
 
   const DEFAULT_SEMESTER = SITE.semesters.some(s => s.id === SITE.defaultSemester)
     ? SITE.defaultSemester : SITE.semesters[0].id;
@@ -45,6 +46,13 @@
   function semesterLabel(id) {
     const s = SITE.semesters.find(x => x.id === id);
     return s ? s.label : id;
+  }
+  function semesterDates(id) {
+    const s = SITE.semesters.find(x => x.id === id);
+    return (s && s.dates) || "";
+  }
+  function eyebrow(id) {
+    return esc(semesterLabel(id)) + (semesterDates(id) ? ` · ${esc(semesterDates(id))}` : "");
   }
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -167,7 +175,7 @@
 
     view.innerHTML = `
       <div class="page-head">
-        <div class="eyebrow">${esc(semesterLabel(state.semester))}</div>
+        <div class="eyebrow">${eyebrow(state.semester)}</div>
         <h1>Course Table</h1>
         <p class="lede">All MSTU courses offered this semester. Select a course to see its description, highlights, student stories, and syllabus when available.</p>
       </div>
@@ -262,7 +270,7 @@
 
     view.innerHTML = `
       <div class="page-head">
-        <div class="eyebrow">${esc(semesterLabel(state.semester))}</div>
+        <div class="eyebrow">${eyebrow(state.semester)}</div>
         <h1>Course Details</h1>
         <p class="lede">Course pages with highlights, student stories, flyers, and syllabi. Every course also has a basic page with its catalog description.</p>
       </div>
@@ -309,7 +317,7 @@
       ["Instructor", instructorHtml, true],
       ["Credits", esc(c.credits)],
       ["Day & Time", esc(c.schedule.label).replace(/\n/g, "<br>") + (c.schedule.note ? ` <span class="muted">(${esc(c.schedule.note)})</span>` : "")],
-      d.dates ? ["Dates", esc(d.dates)] : null,
+      d.dates || semesterDates(state.semester) ? ["Dates", esc(d.dates || semesterDates(state.semester))] : null,
       ["Format", esc(c.formatLabel || c.format)],
       ["Location", esc(c.location)],
       c.sections.length > 1 ? ["Sections", esc(c.sections.join(", "))] : null
@@ -354,7 +362,7 @@
         <section class="block">
           <h2>Course highlights</h2>
           <div class="highlights">
-            ${d.highlights.map(h => `<div class="highlight"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("")}
+            ${d.highlights.slice(0, MAX_HIGHLIGHTS).map(h => `<div class="highlight"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("")}
           </div>
         </section>` : ""}
 

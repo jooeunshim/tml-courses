@@ -13,7 +13,7 @@
 //                    A Google Doc or any other link works the same way. If the Excel catalog has
 //                    a Syllabus column, that link is used when this field is left out.
 //   flyer          : { image, pdf }   flyer image shown on the page, optional PDF download
-//   highlights     : [ { title, text } ]
+//   highlights     : [ { title, text } ]   up to 5 are shown
 //   stories        : [ { title, term, text, photos: [ { src, alt, caption } ] } ]
 //
 // Photos go in assets/img/courses/<course-code>/ and are referenced by relative path.

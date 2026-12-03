@@ -17,7 +17,7 @@ A small website for promoting MSTU courses in the Communication, Media, and Lear
 
 1. Open `data/2027-spring/details.js` (on GitHub, click the file, then the pencil icon).
 2. Copy the `"MSTU 4088-002"` block and change the key to your course code and first section, for example `"MSTU 4133-001"`.
-3. Fill in any fields you want. Leave out a field and that part of the page is hidden.
+3. Fill in any fields you want. Leave out a field and that part of the page is hidden. Up to 5 highlights are shown.
 4. Upload photos to `assets/img/courses/<your-course>/` (Add file, then Upload files) and point `src` to them.
 5. For a syllabus PDF, upload it to `assets/files/` and set `syllabus: { url: "assets/files/<file>.pdf" }`. A Google Doc link works too. If the Excel catalog's Syllabus column has a link, it is used automatically when this field is left out.
 6. Commit. The site updates in about a minute.

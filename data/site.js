@@ -11,11 +11,12 @@ window.MSTU = {
     lastUpdated: "December 2026",
     // Optional: link shown at the bottom of the sidebar (e.g. the program website)
     programUrl: "",
+    // dates: shown on every course page of that semester unless the course sets its own
     semesters: [
-      { id: "2026-fall", label: "Fall 2026" },
-      { id: "2026-winter", label: "Winter 2026" },
-      { id: "2027-spring", label: "Spring 2027" }
-      // { id: "2027-fall", label: "Fall 2027" },
+      { id: "2026-fall", label: "Fall 2026", dates: "Sep 2 to Dec 22, 2026" },
+      { id: "2026-winter", label: "Winter 2026", dates: "" },
+      { id: "2027-spring", label: "Spring 2027", dates: "Jan 19 to May 10, 2027" }
+      // { id: "2027-fall", label: "Fall 2027", dates: "" },
     ],
     defaultSemester: "2027-spring"
   },

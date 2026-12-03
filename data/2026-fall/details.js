@@ -11,7 +11,7 @@
 //   syllabus       : { url, label }   link to a syllabus. For a PDF, upload it to assets/files/
 //                    and use a relative path, e.g. { url: "assets/files/mstu-4133-syllabus.pdf" }
 //   flyer          : { image, pdf }   flyer image shown on the page, optional PDF download
-//   highlights     : [ { title, text } ]
+//   highlights     : [ { title, text } ]   up to 5 are shown
 //   stories        : [ { title, term, text, photos: [ { src, alt, caption } ] } ]
 //
 // Photos go in assets/img/courses/<course-code>/ and are referenced by relative path.
@@ -28,8 +28,8 @@ window.MSTU.details["2026-fall"] = {
 
     highlights: [
       {
-        title: "Build real apps with App Inventor",
-        text: "A visual, block-based programming tool from MIT made for beginners. You focus on design and problem solving, not syntax, while learning to use sensors, manage data, and build clean interfaces."
+        title: "Start with App Inventor, then choose your tools",
+        text: "You begin with App Inventor, a visual, block-based tool from MIT made for beginners, so you can focus on design and problem solving rather than syntax. As your project grows, you are free to move to other app development tools."
       },
       {
         title: "Technology as a tool for change",
@@ -46,10 +46,6 @@ window.MSTU.details["2026-fall"] = {
       {
         title: "Final showcase",
         text: "Present your completed app to the class at the end of the semester and get feedback from peers and the instructor along the way through short progress presentations."
-      },
-      {
-        title: "A tinkering mindset",
-        text: "Debugging, iteration, and code that does not work the first time are treated as part of learning, not setbacks."
       }
     ],
 
