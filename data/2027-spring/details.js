@@ -5,16 +5,17 @@
 //
 //   instructorName : full name to show instead of the short name from the Excel file
 //   instructorUrl  : link to the instructor's profile page
-//   dates          : class meeting dates
+//   dates          : class meeting dates, if different from the semester dates in data/site.js
 //   tagline        : one line shown under the course title
 //   cover          : image shown at the top of the course page
 //   syllabus       : { url, label }   link to a syllabus. For a PDF, upload it to assets/files/
-//                    and use a relative path, e.g. { url: "assets/files/mstu-4088-syllabus.pdf" }.
-//                    A Google Doc or any other link works the same way. If the Excel catalog has
-//                    a Syllabus column, that link is used when this field is left out.
+//                    and use a relative path, e.g. { url: "assets/files/mstu-4088-syllabus.pdf" }
 //   flyer          : { image, pdf }   flyer image shown on the page, optional PDF download
 //   highlights     : [ { title, text } ]   up to 5 are shown
-//   stories        : [ { title, term, text, photos: [ { src, alt, caption } ] } ]
+//   stories        : [ { title, text, photos: [ { src, alt } ] } ]
+//                    a short title and one or two sentences, then photos in a row that scrolls
+//                    sideways. Keep semesters and dates out of the text so photos can be reused.
+//                    alt is a short description of the photo for screen readers.
 //
 // Photos go in assets/img/courses/<course-code>/ and are referenced by relative path.
 
@@ -23,7 +24,6 @@ window.MSTU.details["2027-spring"] = {
   "MSTU 4088-002": {
     instructorName: "Jooeun Shim",
     instructorUrl: "",
-    dates: "Jan 19 to May 10, 2027",
     tagline: "How do people learn? How can technology create experiences that make learning easier?",
     cover: "assets/img/courses/mstu-4088/poster-session-3.jpg",
 
@@ -61,24 +61,11 @@ window.MSTU.details["2027-spring"] = {
     stories: [
       {
         title: "Poster session",
-        term: "", // e.g. "Spring 2026"
-        text: "Students shared their projects in a class poster session, presenting their posters and discussing each other's work in small groups. One team presented Code Nexus, a computer supported collaborative learning platform concept for computational thinking.",
+        text: "Students shared their projects in a class poster session, presenting their posters and discussing each other's work in small groups.",
         photos: [
-          {
-            src: "assets/img/courses/mstu-4088/poster-session-1.jpg",
-            alt: "Two students hang a poster titled CSCL Technology on a whiteboard wall",
-            caption: "Putting up the Code Nexus poster"
-          },
-          {
-            src: "assets/img/courses/mstu-4088/poster-session-2.jpg",
-            alt: "Students talk in a group in front of a screen listing poster groups",
-            caption: "Groups gather before presentations begin"
-          },
-          {
-            src: "assets/img/courses/mstu-4088/poster-session-3.jpg",
-            alt: "A student points to her poster while classmates listen",
-            caption: "Walking classmates through a project"
-          }
+          { src: "assets/img/courses/mstu-4088/poster-session-1.jpg", alt: "Two students hang a poster on a whiteboard wall" },
+          { src: "assets/img/courses/mstu-4088/poster-session-2.jpg", alt: "Students talk in a group in front of a screen listing poster groups" },
+          { src: "assets/img/courses/mstu-4088/poster-session-3.jpg", alt: "A student points to her poster while classmates listen" }
         ]
       }
     ]

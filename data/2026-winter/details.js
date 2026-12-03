@@ -6,14 +6,17 @@
 //
 //   instructorName : full name to show instead of the short name from the Excel file
 //   instructorUrl  : link to the instructor's profile page
-//   dates          : class meeting dates
+//   dates          : class meeting dates, if different from the semester dates in data/site.js
 //   tagline        : one line shown under the course title
 //   cover          : image shown at the top of the course page
 //   syllabus       : { url, label }   link to a syllabus. For a PDF, upload it to assets/files/
 //                    and use a relative path, e.g. { url: "assets/files/mstu-5199-syllabus.pdf" }
 //   flyer          : { image, pdf }   flyer image shown on the page, optional PDF download
 //   highlights     : [ { title, text } ]   up to 5 are shown
-//   stories        : [ { title, term, text, photos: [ { src, alt, caption } ] } ]
+//   stories        : [ { title, text, photos: [ { src, alt } ] } ]
+//                    a short title and one or two sentences, then photos in a row that scrolls
+//                    sideways. Keep semesters and dates out of the text so photos can be reused.
+//                    alt is a short description of the photo for screen readers.
 //
 // Photos go in assets/img/courses/<course-code>/ and are referenced by relative path.
 
@@ -22,12 +25,11 @@ window.MSTU.details["2026-winter"] = {
   // "MSTU 5199-W1": {
   //   instructorName: "Paulo Blikstein",
   //   tagline: "",
-  //   syllabus: { url: "assets/files/mstu-5199-syllabus.pdf", label: "View syllabus" },
   //   highlights: [
   //     { title: "", text: "" }
   //   ],
   //   stories: [
-  //     { title: "", term: "Winter 2026", text: "", photos: [ { src: "assets/img/courses/mstu-5199/photo-1.jpg", alt: "", caption: "" } ] }
+  //     { title: "", text: "", photos: [ { src: "assets/img/courses/mstu-5199/photo-1.jpg", alt: "" } ] }
   //   ]
   // }
 

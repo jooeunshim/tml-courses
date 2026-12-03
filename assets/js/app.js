@@ -299,6 +299,44 @@
   }
 
   // ---------- One course ----------
+  function photoGrid(photos) {
+    if (!photos || !photos.length) return "";
+    return `<div class="photo-strip">
+      <button class="strip-btn prev" type="button" aria-label="Previous photos" hidden>&#8249;</button>
+      <div class="track" tabindex="0">
+        ${photos.map(p => `
+          <figure>
+            <button class="photo-btn" data-src="${esc(p.src)}" data-cap="${esc(p.caption || "")}" aria-label="Open photo: ${esc(p.alt || p.caption || "")}">
+              <img src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy">
+            </button>
+            ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
+          </figure>`).join("")}
+      </div>
+      <button class="strip-btn next" type="button" aria-label="Next photos" hidden>&#8250;</button>
+    </div>`;
+  }
+
+  // Show the scroll arrows only when a strip is wider than its box, and keep them in sync.
+  function initStrips() {
+    view.querySelectorAll(".photo-strip").forEach(strip => {
+      const track = strip.querySelector(".track");
+      const prev = strip.querySelector(".prev");
+      const next = strip.querySelector(".next");
+      const update = () => {
+        const overflow = track.scrollWidth > track.clientWidth + 4;
+        prev.hidden = !overflow || track.scrollLeft <= 4;
+        next.hidden = !overflow || track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
+      const step = () => Math.max(200, track.clientWidth * 0.8);
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      track.querySelectorAll("img").forEach(img => img.addEventListener("load", update));
+      update();
+    });
+  }
+
   function renderCourse(id) {
     const all = courses();
     const c = all.find(x => x.id === id);
@@ -381,17 +419,9 @@
           <h2>Stories from the classroom</h2>
           ${d.stories.map(s => `
             <article class="story">
-              <div class="story-head"><h3>${esc(s.title)}</h3>${s.term ? `<span class="story-term">${esc(s.term)}</span>` : ""}</div>
+              <h3>${esc(s.title)}</h3>
               ${s.text ? `<p>${esc(s.text)}</p>` : ""}
-              ${s.photos && s.photos.length ? `<div class="photo-grid">
-                ${s.photos.map(p => `
-                  <figure>
-                    <button class="photo-btn" data-src="${esc(p.src)}" data-cap="${esc(p.caption || "")}" aria-label="Open photo: ${esc(p.alt || p.caption || "")}">
-                      <img src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy">
-                    </button>
-                    ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
-                  </figure>`).join("")}
-              </div>` : ""}
+              ${photoGrid(s.photos)}
             </article>`).join("")}
         </section>` : ""}
 
@@ -415,6 +445,7 @@
       e.preventDefault();
       document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" });
     }));
+    initStrips();
   }
 
   // ---------- Lightbox ----------
