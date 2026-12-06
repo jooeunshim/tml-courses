@@ -138,8 +138,9 @@
       : "";
 
     $("#sidebarFoot").innerHTML =
-      (SITE.programUrl ? `<a href="${esc(SITE.programUrl)}" target="_blank" rel="noopener">TML program website</a><br>` : "") +
-      `Last updated ${esc(SITE.lastUpdated)}`;
+      (SITE.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("<br>") +
+      (SITE.links && SITE.links.length ? "<br>" : "") +
+      `<span class="updated">Last updated ${esc(SITE.lastUpdated)}</span>`;
   }
 
   // ---------- Course Table ----------
