@@ -27,7 +27,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "format": "In-Person",
       "formatLabel": "In-Person",
       "location": "TH 136",
-      "description": "This foundational seminar introduces incoming students to the intellectual and community experience of the Communication, Media, and Learning Technologies Design (TML) Program. Through collaborative discussions and hands-on activities, students build essential skills for scholarly and professional growth while exploring key themes in learning, media, and design. Emphasizing collective inquiry and peer connection, the course lays the groundwork for future academic and creative work within the TML community.",
+      "description": "This foundational seminar introduces incoming students to the intellectual and community experience of the Technology, Media and Learning (TML) Program. Through collaborative discussions and hands-on activities, students build essential skills for scholarly and professional growth while exploring key themes in learning, media, and design. Emphasizing collective inquiry and peer connection, the course lays the groundwork for future academic and creative work within the TML community.",
       "syllabusUrl": "https://drive.google.com/file/d/1pVk6ru2OkfDkvJrxSnHRCLUH1xvxk-6K/view"
     },
     {

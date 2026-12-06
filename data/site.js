@@ -11,6 +11,11 @@ window.MSTU = {
     lastUpdated: "December 2026",
     // Program website: the program name in the sidebar links here
     programUrl: "https://www.tc.columbia.edu/mathematics-science-and-technology/technology-media-and-learning/",
+    // Links shown at the bottom of the sidebar
+    links: [
+      { label: "TML program website", url: "https://www.tc.columbia.edu/mathematics-science-and-technology/technology-media-and-learning/" },
+      { label: "TC course catalog", url: "https://www.tc.columbia.edu/academics/courses/" }
+    ],
     // dates: shown on every course page of that semester unless the course sets its own
     semesters: [
       { id: "2026-fall", label: "Fall 2026", dates: "Sep 2 to Dec 22, 2026" },

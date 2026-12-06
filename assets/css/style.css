@@ -70,7 +70,8 @@ img { max-width: 100%; display: block; }
 .nav-sub .sub-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #7f95ab; padding: 4px 8px 2px; }
 
 .sidebar-foot { margin-top: auto; font-size: 12px; color: #8ea2b6; line-height: 1.5; }
-.sidebar-foot a { color: #c9d6e3; }
+.sidebar-foot a { color: #c9d6e3; line-height: 1.9; }
+.sidebar-foot .updated { display: inline-block; margin-top: 6px; }
 
 .topbar { display: none; }
 .scrim { display: none; }
