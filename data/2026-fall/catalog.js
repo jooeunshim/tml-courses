@@ -28,7 +28,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "TH 136",
       "description": "This foundational seminar introduces incoming students to the intellectual and community experience of the Communication, Media, and Learning Technologies Design (TML) Program. Through collaborative discussions and hands-on activities, students build essential skills for scholarly and professional growth while exploring key themes in learning, media, and design. Emphasizing collective inquiry and peer connection, the course lays the groundwork for future academic and creative work within the TML community.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1pVk6ru2OkfDkvJrxSnHRCLUH1xvxk-6K/view"
     },
     {
       "id": "mstu-4001-001",
@@ -132,7 +132,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 363",
       "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1GWD1Mif7RTroaF_U2XXsyWy18oN7e2Pe/view"
     },
     {
       "id": "mstu-4016-010",
@@ -158,7 +158,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "HM 148",
       "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1GfjGKO-1RGKHJImOduRM748X8vCGqrxl/view"
     },
     {
       "id": "mstu-4020-001",
@@ -184,7 +184,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 361",
       "description": "Examines social communicative practices as synergistic; how space, time, and social networks evolve and interact; and what this implies for the design and use of technology.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1RPgqbugArDeHZq9Xk_jkX0vJOkLhQyBr/view"
     },
     {
       "id": "mstu-4028-002",
@@ -210,7 +210,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 453",
       "description": "This course examines the relationship between technology, culture and society, with a particular emphasis on new and emerging media. Course readings include sources both popular and academic, theoretical and empirical, contemporary and non-contemporary, optimistic and skeptical, thus representing a wide variety of perspectives regarding the relationship between technology and culture.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1Euzc_3-UTpJfmhxyYaP1V46nh_u-qHNN/view"
     },
     {
       "id": "mstu-4028-003",
@@ -262,7 +262,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "ZB 406",
       "description": "This course reexamines the role of data in education in the information age by exploring how computers (including smartphones) transform our access to and use of digital resources, and catalyze action. Building on traditional perspectives of technology’s influence on schools, you will engage with frameworks from critical pedagogy, digital citizenship, and democratic engagement. Through hands-on projects involving the design, prototyping, and testing of your own smartphone applications, you will learn to harness mobile data to address real-world challenges, and reimagine education as a collaborative, community-oriented practice.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1Va6D8ug1IxNun_jaw-crQR00Qfwehga6/view"
     },
     {
       "id": "mstu-4039-001",
@@ -288,7 +288,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 453",
       "description": "Provides students with tools they will need to understand, analyze, and build games. Focus is on gaining an understanding of rules, interactivity, play, social interaction, and all other factors that go into making an innovative and fun game. Primary focus is on the basic language of games: game play and game design. Course also addresses games from an educational perspective.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/15MlT7GM49sWsx1-Fyq-G9K8iWZ-vbeH0/view"
     },
     {
       "id": "mstu-4039-002",
@@ -314,7 +314,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 539",
       "description": "Provides students with tools they will need to understand, analyze, and build games. Focus is on gaining an understanding of rules, interactivity, play, social interaction, and all other factors that go into making an innovative and fun game. Primary focus is on the basic language of games: game play and game design. Course also addresses games from an educational perspective.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1oC9k3LtpDPZHiD0AxwprstOXfZSB28Ez/view"
     },
     {
       "id": "mstu-4039-003",
@@ -340,7 +340,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "Hybrid / Online",
       "location": "Online",
       "description": "Provides students with tools they will need to understand, analyze, and build games. Focus is on gaining an understanding of rules, interactivity, play, social interaction, and all other factors that go into making an innovative and fun game. Primary focus is on the basic language of games: game play and game design. Course also addresses games from an educational perspective.\nOnline course. Registrants will receive all necessary course site access information thru their TC email accounts. For more information please contact the instructor",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1v5i54ZDzFQ8dt4kM4yPCGv6DTJISwOvM/view"
     },
     {
       "id": "mstu-4083-001",
@@ -366,7 +366,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 277",
       "description": "This course explores the design of learning experiences through both traditional instructional design and human-centered design approaches. Emphasizing theory-informed and inquiry-driven practice, the course introduces students to a range of models, methods, and perspectives drawn from the learning sciences. Through case studies, critique, and applied project work, students engage in the full design cycle—from defining learning problems to prototyping and refining solutions. Key themes include design reasoning, conceptual clarity, ethical considerations, and responsiveness to diverse learning contexts.\nIn-person course. TML students only.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1QH5m0BI22-uBQCpw_es_biHrbUVgCPVV/view"
     },
     {
       "id": "mstu-4083-002",
@@ -392,7 +392,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 363",
       "description": "This course explores the design of learning experiences through both traditional instructional design and human-centered design approaches. Emphasizing theory-informed and inquiry-driven practice, the course introduces students to a range of models, methods, and perspectives drawn from the learning sciences. Through case studies, critique, and applied project work, students engage in the full design cycle—from defining learning problems to prototyping and refining solutions. Key themes include design reasoning, conceptual clarity, ethical considerations, and responsiveness to diverse learning contexts.\nTML students only.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1phnwRptGHvzovumWfeliTJeHyM3IoQPJ/view"
     },
     {
       "id": "mstu-4083-003",
@@ -418,7 +418,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "Online",
       "location": "Online",
       "description": "This course explores the design of learning experiences through both traditional instructional design and human-centered design approaches. Emphasizing theory-informed and inquiry-driven practice, the course introduces students to a range of models, methods, and perspectives drawn from the learning sciences. Through case studies, critique, and applied project work, students engage in the full design cycle—from defining learning problems to prototyping and refining solutions. Key themes include design reasoning, conceptual clarity, ethical considerations, and responsiveness to diverse learning contexts.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1VA5OjqgivTq_pleekU-e9YMwJ09Nwkm3/view"
     },
     {
       "id": "mstu-4088-001",
@@ -444,7 +444,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 539",
       "description": "How do people learn? And how can we use technology to create experiences that make learning easier? The Learning Sciences is an interdisciplinary field that aims to address these questions by studying how people think, act, and learn in context throughout their lives. Learning scientists recognize that the complexity and messiness of the world is fundamentally part of the thinking and learning process. Consequently, rather than work to remove so-called “confounds” by placing learners in highly controlled and sterile settings, learning scientists do their work in the places where people live, work, and play such as the classrooms, the office, museums, at home, on the playground, or wherever. In this course we will read and discuss theoretical and empirical research to examine the foundations of the Learning Sciences and to dig deep into the cognitive, social, cultural, and design strands that make up the field. We will also discuss key methodological considerations for studying learning in context, and technological design techniques for building powerful environments and tools for learning.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1nyYyGUL33CfqP26GXkrQgxacZQvcmOFj/view"
     },
     {
       "id": "mstu-4133-001",
@@ -470,7 +470,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 361",
       "description": "This course explores ideas about cognition and knowledge representation and how they relate to the use of computers in instruction. Students select a subject area, learn to represent knowledge from it so that it can be implemented in a computer instructional system, and use the knowledge representation to characterize the cognitive prerequisites and consequences of learning to use computers.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1BVc1df_yAhBKDkHsAG1r2zIYedJqIeAb/view"
     },
     {
       "id": "mstu-4504-001",
@@ -496,7 +496,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 369",
       "description": "In a world increasingly shaped by AI, social media, mobile apps, VR, robotics, games, and interactive media, how can we design technologies that promote justice—not just engagement? Designing for Good: Ethical Issues in Emerging Technologies is a fast-paced, thought-provoking course for educators, designers, and changemakers who want to create technologies that serve people—not exploit them.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1H3k3sTP4XunONJQbfh1J9lFScGy0t1Rj/view"
     },
     {
       "id": "mstu-4700-001",
@@ -548,7 +548,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person (every other week)",
       "location": "TH 136 / MY 130",
       "description": "This capstone seminar supports students in the final semester of the TML M.A. or Ed.M. program as they complete the Integrative Project (IP), a collaborative, student-driven inquiry that brings together theory, design, and practice. Grounded in relevant research or design frameworks, the IP explores authentic problems and leads to meaningful outcomes such as interactive media, research-informed prototypes, conceptual frameworks, or other creative artifacts. The course provides structure and community through readings, weekly milestones, peer feedback, and faculty guidance, helping students progress through key stages of the IP process: exploration, grounding, development, and sharing. Note: Students enrolled in this seminar for 0 or 1 credit are considered full-time and do not need to apply for Reduced Course Load (RCL).",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1NlOPTHKqbcFp1S0vx0__nTQkJZoi5dot/view"
     },
     {
       "id": "mstu-5002-001",
@@ -574,7 +574,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 539",
       "description": "In this course, we consider the cultural implications of media and technologies for education by pairing theoretical frameworks with case studies and other examples of empirical research.\nStudents are encouraged to take advantage of digital media workshops offered through the program and through the Media and Social Change Lab to support their media production.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/13f64XiPMnLCw2UiHbnpjrkwqTHb5fB6k/view"
     },
     {
       "id": "mstu-5002-003",
@@ -600,7 +600,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 545",
       "description": "In this course, we consider the cultural implications of media and technologies for education by pairing theoretical frameworks with case studies and other examples of empirical research.\nMasters students only.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1fklZ_TL3oTGXTvaS5XsXS91bhs0HtuVt/view"
     },
     {
       "id": "mstu-5003-001",
@@ -626,7 +626,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "TH 136",
       "description": "This course introduces the fundamentals of design and development for interactive front-end web applications. Students are provided with tools and theoretical knowledge for understanding and analyzing specific learning problems in order to their develop ideas into multimodal web-based learning experiences, through hands-on projects. UX theory and methods are integrated to ensure that students emerge as authors of well-designed and documented web artifacts. This course lays the foundation for the computational and design thinking necessary to conceive, plan, and build learning technologies. This course has a corequisite of MSTU 5013 Lab.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1ooOwgpE4AqiE3ONjShuJbBFxfJacSnsm/view"
     },
     {
       "id": "mstu-5013-001",
@@ -652,7 +652,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "Online",
       "location": "Online",
       "description": "This lab course complements Theory and Programming of Interactive Media (MSTU 5003), offering students a smaller, hands-on environment to deepen their programming and project development skills. Through guided activities, collaborative exercises, and individualized support, students extend their understanding of front-end web development and learning design. Restriction: TML.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1ooOwgpE4AqiE3ONjShuJbBFxfJacSnsm/view"
     },
     {
       "id": "mstu-5013-002",
@@ -678,7 +678,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "Online",
       "location": "Online",
       "description": "This lab course complements Theory and Programming of Interactive Media (MSTU 5003), offering students a smaller, hands-on environment to deepen their programming and project development skills. Through guided activities, collaborative exercises, and individualized support, students extend their understanding of front-end web development and learning design. Restriction: TML.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1ooOwgpE4AqiE3ONjShuJbBFxfJacSnsm/view"
     },
     {
       "id": "mstu-5013-003",
@@ -704,7 +704,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "Online",
       "location": "Online",
       "description": "This lab course complements Theory and Programming of Interactive Media (MSTU 5003), offering students a smaller, hands-on environment to deepen their programming and project development skills. Through guided activities, collaborative exercises, and individualized support, students extend their understanding of front-end web development and learning design. Restriction: TML.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1ooOwgpE4AqiE3ONjShuJbBFxfJacSnsm/view"
     },
     {
       "id": "mstu-5027-001",
@@ -730,7 +730,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 535",
       "description": "This course is a hands-on design course intended to introduce students to the core tenets and techniques of constructionist design. In this course students will explore, use, and evaluate existing educational technologies specifically designed to engage learners in personally meaningful construction. These technologies include virtual construction environments and tools (NetLogo, Scratch, Pencil Code, etc.) for creating digital games, simulations, or interactive stories as well as state-of-the-art prototyping equipment (3D printers, laser cutters, microcontrollers, etc) for developing wearables, robotics, interactive exhibits, and electronic toys. While a portion of this course will be devoted to becoming familiar with the affordances of these technological tools, the primary goal will be for students to design and develop a new tool or environment for knowledge construction.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1ZYalvBsFNWwp6ro3ReMvPvhPDT9MvJli/view"
     },
     {
       "id": "mstu-5199-001",
@@ -808,7 +808,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 273B",
       "description": "Special Topic: Embodied Learning & Technology. How are our bodies a part of how we learn? How does foregrounding our bodies change how we understand learning and the kinds of learning we can design for? When bodies are foregrounded in our theorizations of learning and design, all of a sudden movement, affect, and felt sensations become not only relevant, but central to learning . The messiness of our corporeal experiences can become both the means and the ends of learning, changing not only how we learn but what we can learn together. Rather than work to remove the messiness of our physical presence, designing for embodied learning positions our bodies as features and not bugs of learning. We can rescale both the scale and modality of concepts, opening up new possibilities for learning and participation. In this course we will read and discuss theoretical and empirical research to examine a diversity of theories of embodied learning and design, taking into account methodological and ethical considerations for studying and designing embodied learning.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1QPkeq_Ojs2Lyre4lYmOngqpPBoRWYvci/view"
     },
     {
       "id": "mstu-5512-001",
@@ -834,7 +834,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "GDH 455",
       "description": "In recent years, AI has become synonymous with technological change that is said to have the potential to revolutionize or disrupt society. This course addresses three key questions: how did we get here, what are the implications of AI for society, and how can learners best navigate the world coming into view? To address these questions the course examines definitions of AI and tracks its historical rise as a cross-disciplinary research field. The course then turns towards AI’s impacts on various domains, including the environment, work, education, and government. Drawing from readings, lectures, and in-class activities, students design and carry out original research projects, contributing to improved AI literacy.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1nNwwi3Cz3qIvFV08bEvbk4sCumTohZa7/view"
     },
     {
       "id": "mstu-6000-001",
@@ -886,7 +886,7 @@ window.MSTU.catalogs["2026-fall"] = {
       "formatLabel": "In-Person",
       "location": "TBA",
       "description": "Course is intended for doctoral students. Advanced MA/EdM students with instructor permission. This intensive research course aims to engage students in hands-on qualitative research using online data. Students will learn how to craft research questions related to the study of social media and online spaces; design ethical and rigorous research studies; collect and analyze online data; and present, write up and disseminate their findings. At the end of the course, students will have produced a full-length research paper, ready to be submitted to conferences and journals.",
-      "syllabusUrl": ""
+      "syllabusUrl": "https://drive.google.com/file/d/1TyRFkF_xUU3kL2dxZDd71zSF1XNK2TX6/view"
     },
     {
       "id": "mstu-6199-001",

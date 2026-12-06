@@ -110,7 +110,9 @@
   // ---------- sidebar ----------
   function renderSidebar() {
     $("#brandTitle").textContent = SITE.title;
-    $("#brandSub").textContent = `${SITE.program} · ${SITE.school}`;
+    $("#brandSub").innerHTML = (SITE.programUrl
+      ? `<a href="${esc(SITE.programUrl)}" target="_blank" rel="noopener">${esc(SITE.program)}</a>`
+      : esc(SITE.program)) + ` · ${esc(SITE.school)}`;
 
     const sel = $("#semesterSelect");
     if (!sel.options.length) {
@@ -136,8 +138,8 @@
       : "";
 
     $("#sidebarFoot").innerHTML =
-      `Last updated ${esc(SITE.lastUpdated)}` +
-      (SITE.programUrl ? `<br><a href="${esc(SITE.programUrl)}">Program website</a>` : "");
+      (SITE.programUrl ? `<a href="${esc(SITE.programUrl)}" target="_blank" rel="noopener">TML program website</a><br>` : "") +
+      `Last updated ${esc(SITE.lastUpdated)}`;
   }
 
   // ---------- Course Table ----------
@@ -213,16 +215,17 @@
       $("#count").textContent = `${list.length} of ${all.length} courses`;
       $("#rows").innerHTML = list.length ? list.map(c => {
         const d = c.details || {};
+        const syl = syllabusOf(c);
         const flags = [
-          hasPage(c) ? "Course page" : "",
-          syllabusOf(c) ? "Syllabus" : "",
-          d.flyer ? "Flyer" : "",
-          d.stories && d.stories.length ? "Stories" : ""
+          hasPage(c) ? `<span class="flag">Course page</span>` : "",
+          syl ? `<a class="flag" href="${esc(syl.url)}" target="_blank" rel="noopener" title="Open the syllabus in a new tab">Syllabus</a>` : "",
+          d.flyer ? `<span class="flag">Flyer</span>` : "",
+          d.stories && d.stories.length ? `<span class="flag">Stories</span>` : ""
         ].filter(Boolean);
         return `<tr data-id="${esc(c.id)}">
           <td class="code-cell"><span class="code">${esc(c.code)}<span class="section">${esc(c.sections.length > 3 ? c.sections.length + " sections" : c.sections.join(", "))}</span></span></td>
           <td class="title-cell"><a href="${link("courses", c.id)}">${esc(c.title)}</a>
-            ${flags.length ? `<div class="page-flags">${flags.map(f => `<span class="flag">${f}</span>`).join("")}</div>` : ""}</td>
+            ${flags.length ? `<div class="page-flags">${flags.join("")}</div>` : ""}</td>
           <td class="instr" data-label="Instructor">${esc(instructorText(c))}</td>
           <td class="nowrap" data-label="Credits">${esc(c.credits)}</td>
           <td class="when" data-label="When">${esc(c.schedule.label)}${c.schedule.note ? `<br><span class="muted">${esc(c.schedule.note)}</span>` : ""}</td>

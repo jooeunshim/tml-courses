@@ -1,6 +1,6 @@
 # MSTU Courses
 
-A small website for promoting MSTU courses in the Communication, Media, and Learning Technologies Design (TML) program at Teachers College, Columbia University. It runs on GitHub Pages with plain HTML, CSS, and JavaScript. There is no build step.
+A small website for promoting MSTU courses in the Technology, Media and Learning (TML) program at Teachers College, Columbia University. It runs on GitHub Pages with plain HTML, CSS, and JavaScript. There is no build step.
 
 ## What is where
 

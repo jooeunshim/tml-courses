@@ -6,11 +6,11 @@
 window.MSTU = {
   site: {
     title: "MSTU Courses",
-    program: "Communication, Media, and Learning Technologies Design (TML)",
+    program: "Technology, Media and Learning (TML)",
     school: "Teachers College, Columbia University",
     lastUpdated: "December 2026",
-    // Optional: link shown at the bottom of the sidebar (e.g. the program website)
-    programUrl: "",
+    // Program website: the program name in the sidebar links here
+    programUrl: "https://www.tc.columbia.edu/mathematics-science-and-technology/technology-media-and-learning/",
     // dates: shown on every course page of that semester unless the course sets its own
     semesters: [
       { id: "2026-fall", label: "Fall 2026", dates: "Sep 2 to Dec 22, 2026" },

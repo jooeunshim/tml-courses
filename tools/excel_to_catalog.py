@@ -119,11 +119,25 @@ def main():
     syl_col = col.get("Syllabus")
 
     courses, seen, warnings, excluded = [], set(), [], []
+    last_syllabus = ""
     for r in rows[header_idx + 1:]:
         if not r or not clean(r[col["Course Code"]]):
             continue
         code = clean(r[col["Course Code"]])
         sections = split_list(r[col["Section"]])
+        # Optional "Syllabus" column: a link to a PDF or document. "same as above" reuses
+        # the link from the previous row (e.g. lab sections that share a lecture syllabus).
+        syllabus = clean(r[syl_col]) if syl_col is not None and syl_col < len(r) else ""
+        if syllabus.lower().startswith("same as above"):
+            syllabus = last_syllabus
+            if syllabus:
+                warnings.append(f"{code} {'/'.join(sections)}: syllabus 'same as above' -> using {syllabus}")
+            else:
+                warnings.append(f"{code} {'/'.join(sections)}: syllabus 'same as above' but the row above has no link")
+        elif syllabus and not syllabus.lower().startswith("http"):
+            warnings.append(f"{code} {'/'.join(sections)}: syllabus cell is not a link ({syllabus[:40]}), ignored")
+            syllabus = ""
+        last_syllabus = syllabus
         if code.upper() in exclude:
             excluded.append(f"{code} {'/'.join(sections)}")
             continue
@@ -163,9 +177,8 @@ def main():
             "formatLabel": clean(format_raw).replace("\n", " "),
             "location": location,
             "description": description,
-            # Optional "Syllabus" column in the Excel file: a link to a PDF or document.
             # A syllabus set in details.js takes priority over this one.
-            "syllabusUrl": clean(r[syl_col]) if syl_col is not None and syl_col < len(r) else "",
+            "syllabusUrl": syllabus,
         })
 
     out = Path(__file__).resolve().parent.parent / "data" / semester_id / "catalog.js"
