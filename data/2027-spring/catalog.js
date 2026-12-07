@@ -612,7 +612,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Iss: Multimodal Methods",
       "instructors": [
-        "L Vasudevan"
+        "Lalitha Vasudevan"
       ],
       "credits": "3",
       "schedule": {

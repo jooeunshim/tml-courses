@@ -455,7 +455,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Culture, media and education",
       "instructors": [
-        "S Kim"
+        "Sonia Kim"
       ],
       "credits": "3",
       "schedule": {
