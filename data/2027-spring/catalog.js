@@ -144,7 +144,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Exploration of Computational Problem Spaces",
       "instructors": [
-        "I Li"
+        "Iva Li"
       ],
       "credits": "3",
       "schedule": {
@@ -170,7 +170,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Introduction to Game Design: Theory & Practice",
       "instructors": [
-        "T Toynton"
+        "Thomas Toynton"
       ],
       "credits": "3",
       "schedule": {

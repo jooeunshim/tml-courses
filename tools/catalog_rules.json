@@ -27,7 +27,8 @@
     "O Badaki": "OreOluwa Badaki",
     "I Literat": "Ioana Literat",
     "S Kim": "Sonia Kim",
-    "L Vasudevan": "Lalitha Vasudevan"
+    "L Vasudevan": "Lalitha Vasudevan",
+    "T Toynton": "Thomas Toynton"
   },
   "overrides": {
     "MSTU 6401": {
@@ -47,6 +48,11 @@
         "Mon to Fri, Jan 4 to 8 and Jan 11 to 15, 2027",
         "9:30 am to 4:00 pm",
         "Optional open lab 4:00 to 5:00 pm"
+      ]
+    },
+    "MSTU 4031-001": {
+      "instructors": [
+        "Iva Li"
       ]
     }
   },
