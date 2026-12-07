@@ -22,7 +22,6 @@
 window.MSTU.details["2027-spring"] = {
 
   "MSTU 4088-002": {
-    instructorName: "Jooeun Shim",
     instructorUrl: "",
     tagline: "How do people learn? How can technology create experiences that make learning easier?",
     cover: "assets/img/courses/mstu-4088/poster-session-3.jpg",

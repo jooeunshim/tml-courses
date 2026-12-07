@@ -13,7 +13,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Technology and school change",
       "instructors": [
-        "E Meier"
+        "Ellen Meier"
       ],
       "credits": "3",
       "schedule": {
@@ -39,7 +39,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "The history of communication",
       "instructors": [
-        "A Abdelbagi"
+        "Abu Abdelbagi"
       ],
       "credits": "3",
       "schedule": {
@@ -65,7 +65,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "The Social Internet",
       "instructors": [
-        "M Khreiche"
+        "Mario Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -91,7 +91,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Technology and Culture",
       "instructors": [
-        "C Moffett"
+        "Chris Moffett"
       ],
       "credits": "3",
       "schedule": {
@@ -196,7 +196,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Instructional Design of Educational Technology",
       "instructors": [
-        "A Fleurimond"
+        "Ariel Fleurimond"
       ],
       "credits": "3",
       "schedule": {
@@ -222,7 +222,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Introduction to Educational Technology and the Learning Sciences",
       "instructors": [
-        "N Holbert"
+        "Nathan Holbert"
       ],
       "credits": "3",
       "schedule": {
@@ -248,7 +248,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Introduction to Educational Technology and the Learning Sciences",
       "instructors": [
-        "J Shim"
+        "Jooeun Shim"
       ],
       "credits": "3",
       "schedule": {
@@ -274,7 +274,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Cognition and computers",
       "instructors": [
-        "J Shim"
+        "Jooeun Shim"
       ],
       "credits": "3",
       "schedule": {
@@ -300,7 +300,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Student Teaching Practicum in Educational Technology",
       "instructors": [
-        "E Meier"
+        "Ellen Meier"
       ],
       "credits": "3",
       "schedule": {
@@ -326,7 +326,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Integrative Project Seminar",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "0-1",
       "schedule": {
@@ -352,7 +352,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Virtual, Augmented, Mixed Reality Learning",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "0-1",
       "schedule": {
@@ -378,7 +378,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Culture, media and education",
       "instructors": [
-        "L Von Joo"
+        "Lucius Von Joo"
       ],
       "credits": "3",
       "schedule": {
@@ -404,7 +404,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Designing for Play and Learning",
       "instructors": [
-        "N Holbert"
+        "Nathan Holbert"
       ],
       "credits": "0-1",
       "schedule": {
@@ -430,7 +430,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Boundaries and theories of learning with technological artifacts",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "3",
       "schedule": {
@@ -456,7 +456,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Serious Games: Research & Project-Based Learning",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "0-1",
       "schedule": {
@@ -482,7 +482,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Educational technology policy: Challenges and opportunities",
       "instructors": [
-        "E Meier"
+        "Ellen Meier"
       ],
       "credits": "3",
       "schedule": {
@@ -508,7 +508,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Iss: Games & Culture",
       "instructors": [
-        "D Morgan"
+        "Dennis Morgan"
       ],
       "credits": "0-1",
       "schedule": {
@@ -534,7 +534,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Iss: Visual Communication",
       "instructors": [
-        "A Abdelbagi"
+        "Abu Abdelbagi"
       ],
       "credits": "3",
       "schedule": {
@@ -560,7 +560,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Iss: Speculative Worlds",
       "instructors": [
-        "C Moffett"
+        "Chris Moffett"
       ],
       "credits": "3",
       "schedule": {
@@ -586,7 +586,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "AI and Society",
       "instructors": [
-        "M Khreiche"
+        "Mario Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -638,7 +638,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Iss: Scholarly Practice",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {
@@ -664,7 +664,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Internship Seminar",
       "instructors": [
-        "M Khreiche"
+        "Mario Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -688,7 +688,7 @@ window.MSTU.catalogs["2027-spring"] = {
       ],
       "title": "Colloquium in Communication, Computing, and Technology in Education I",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {

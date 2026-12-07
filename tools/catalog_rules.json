@@ -1,5 +1,5 @@
 {
-  "_about": "Rules applied every time excel_to_catalog.py runs, for every semester. 'exclude' lists course codes to leave off the site. 'overrides' replaces values from the Excel file: key by course code (all sections, e.g. 'MSTU 6401') or by code and first section (one row, e.g. 'MSTU 5199-W1'). Fields: sections, instructors, credits, format, location, schedule (a list of lines shown as written).",
+  "_about": "Rules applied every time excel_to_catalog.py runs. 'exclude': course codes left off the site in every semester. 'names': instructor names as written in the Excel file -> full names shown on the site. 'overrides': values that replace the Excel file, keyed by course code ('MSTU 6401', all sections) or code and first section ('MSTU 5199-W1', one row); fields: sections, instructors, credits, format, location, schedule (list of lines). 'semesters': per-semester lists; 'only' keeps just the listed sections (code-section), 'hide' drops the listed sections.",
   "exclude": [
     "MSTU 4901",
     "MSTU 5201",
@@ -8,6 +8,25 @@
     "MSTU 7501",
     "MSTU 8900"
   ],
+  "names": {
+    "J Kuwata": "Jin Kuwata",
+    "E Meier": "Ellen Meier",
+    "P Blikstein": "Paulo Blikstein",
+    "L Von Joo": "Lucius Von Joo",
+    "M Khreiche": "Mario Khreiche",
+    "C Moffett": "Chris Moffett",
+    "K Gorski": "Kristin Gorski",
+    "A Abdelbagi": "Abu Abdelbagi",
+    "J Shim": "Jooeun Shim",
+    "J Lee": "Joey Lee",
+    "D Morgan": "Dennis Morgan",
+    "A Fleurimond": "Ariel Fleurimond",
+    "L Vogelstein": "Lauren Vogelstein",
+    "M Cerda": "Michael Cerda",
+    "N Holbert": "Nathan Holbert",
+    "O Badaki": "OreOluwa Badaki",
+    "I Literat": "Ioana Literat"
+  },
   "overrides": {
     "MSTU 6401": {
       "sections": [
@@ -26,6 +45,46 @@
         "Mon to Fri, Jan 4 to 8 and Jan 11 to 15, 2027",
         "9:30 am to 4:00 pm",
         "Optional open lab 4:00 to 5:00 pm"
+      ]
+    }
+  },
+  "semesters": {
+    "2026-fall": {
+      "_note": "Sections that actually ran in Fall 2026. Everything else on the Excel sheet is hidden.",
+      "only": [
+        "MSTU 4000-001",
+        "MSTU 4001-001",
+        "MSTU 4012-001",
+        "MSTU 4020-001",
+        "MSTU 4028-003",
+        "MSTU 4037-001",
+        "MSTU 4039-001",
+        "MSTU 4039-002",
+        "MSTU 4039-003",
+        "MSTU 4083-001",
+        "MSTU 4083-002",
+        "MSTU 4083-003",
+        "MSTU 4088-001",
+        "MSTU 4133-001",
+        "MSTU 4504-001",
+        "MSTU 4700-001",
+        "MSTU 4900-001",
+        "MSTU 5002-001",
+        "MSTU 5002-003",
+        "MSTU 5003-001",
+        "MSTU 5013-001",
+        "MSTU 5013-002",
+        "MSTU 5013-003",
+        "MSTU 5027-001",
+        "MSTU 5199-001",
+        "MSTU 5199-004",
+        "MSTU 5199-005",
+        "MSTU 5512-001",
+        "MSTU 6000-001",
+        "MSTU 6100-001",
+        "MSTU 6199-001",
+        "MSTU 6401-001",
+        "MSTU 6602-001"
       ]
     }
   }

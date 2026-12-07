@@ -13,7 +13,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Core Seminar",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "1",
       "schedule": {
@@ -39,7 +39,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Technology and school change",
       "instructors": [
-        "E Meier"
+        "Ellen Meier"
       ],
       "credits": "3",
       "schedule": {
@@ -57,32 +57,6 @@ window.MSTU.catalogs["2026-fall"] = {
       "syllabusUrl": ""
     },
     {
-      "id": "mstu-4005-001",
-      "key": "MSTU 4005-001",
-      "code": "MSTU 4005",
-      "sections": [
-        "001"
-      ],
-      "title": "Equity, Ethics, & Social Justice in Educational Technologies",
-      "instructors": [
-        "P Blikstein"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [
-          "Wed"
-        ],
-        "time": "7:20 to 9:00 pm",
-        "label": "Wed 7:20 to 9:00 pm",
-        "note": ""
-      },
-      "format": "Online",
-      "formatLabel": "Online",
-      "location": "Online",
-      "description": "Addresses a wide range of issues concerning equity and access, including differential gender, racial, and ethnic uses of computers. Examines legal and ethical issues in students' use of technology with an emphasis on improving access and use of technology for all students.",
-      "syllabusUrl": ""
-    },
-    {
       "id": "mstu-4012-001",
       "key": "MSTU 4012-001",
       "code": "MSTU 4012",
@@ -91,7 +65,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Video as art: An exploration",
       "instructors": [
-        "L Von Joo"
+        "Lucius Von Joo"
       ],
       "credits": "3",
       "schedule": {
@@ -109,58 +83,6 @@ window.MSTU.catalogs["2026-fall"] = {
       "syllabusUrl": ""
     },
     {
-      "id": "mstu-4016-002",
-      "key": "MSTU 4016-002",
-      "code": "MSTU 4016",
-      "sections": [
-        "002"
-      ],
-      "title": "The history of communication",
-      "instructors": [
-        "M Khreiche"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [
-          "Tue"
-        ],
-        "time": "3:00 to 4:40 pm",
-        "label": "Tue 3:00 to 4:40 pm",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "GDH 363",
-      "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests.",
-      "syllabusUrl": "https://drive.google.com/file/d/1GWD1Mif7RTroaF_U2XXsyWy18oN7e2Pe/view"
-    },
-    {
-      "id": "mstu-4016-010",
-      "key": "MSTU 4016-010",
-      "code": "MSTU 4016",
-      "sections": [
-        "010"
-      ],
-      "title": "The history of communication",
-      "instructors": [
-        "C Moffett"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [
-          "Tue"
-        ],
-        "time": "5:10 to 6:50 pm",
-        "label": "Tue 5:10 to 6:50 pm",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "HM 148",
-      "description": "This course explores how humans have communicated across time—from oral storytelling and scrolls to TikTok and AI—tracing the social and cultural impact of key media technologies. By examining the historical roots of today’s media landscape, students gain a deeper understanding of how communication shapes, and is shaped by, society. The course culminates in a media archaeology project, where students investigate a historical communication technology or practice using primary sources, with topics tailored to their own interests.",
-      "syllabusUrl": "https://drive.google.com/file/d/1GfjGKO-1RGKHJImOduRM748X8vCGqrxl/view"
-    },
-    {
       "id": "mstu-4020-001",
       "key": "MSTU 4020-001",
       "code": "MSTU 4020",
@@ -169,7 +91,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "The Social Internet",
       "instructors": [
-        "K Gorski"
+        "Kristin Gorski"
       ],
       "credits": "3",
       "schedule": {
@@ -187,32 +109,6 @@ window.MSTU.catalogs["2026-fall"] = {
       "syllabusUrl": "https://drive.google.com/file/d/1RPgqbugArDeHZq9Xk_jkX0vJOkLhQyBr/view"
     },
     {
-      "id": "mstu-4028-002",
-      "key": "MSTU 4028-002",
-      "code": "MSTU 4028",
-      "sections": [
-        "002"
-      ],
-      "title": "Technology and Culture",
-      "instructors": [
-        "A Abdelbagi"
-      ],
-      "credits": "3",
-      "schedule": {
-        "days": [
-          "Wed"
-        ],
-        "time": "3:00 to 4:40 pm",
-        "label": "Wed 3:00 to 4:40 pm",
-        "note": ""
-      },
-      "format": "In-Person",
-      "formatLabel": "In-Person",
-      "location": "GDH 453",
-      "description": "This course examines the relationship between technology, culture and society, with a particular emphasis on new and emerging media. Course readings include sources both popular and academic, theoretical and empirical, contemporary and non-contemporary, optimistic and skeptical, thus representing a wide variety of perspectives regarding the relationship between technology and culture.",
-      "syllabusUrl": "https://drive.google.com/file/d/1Euzc_3-UTpJfmhxyYaP1V46nh_u-qHNN/view"
-    },
-    {
       "id": "mstu-4028-003",
       "key": "MSTU 4028-003",
       "code": "MSTU 4028",
@@ -221,7 +117,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Technology and Culture",
       "instructors": [
-        "C Moffett"
+        "Chris Moffett"
       ],
       "credits": "3",
       "schedule": {
@@ -247,7 +143,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Mobile Computing for Social Change",
       "instructors": [
-        "J Shim"
+        "Jooeun Shim"
       ],
       "credits": "3",
       "schedule": {
@@ -273,7 +169,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Introduction to Game Design: Theory & Practice",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "3",
       "schedule": {
@@ -299,7 +195,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Introduction to Game Design: Theory & Practice",
       "instructors": [
-        "D Morgan"
+        "Dennis Morgan"
       ],
       "credits": "3",
       "schedule": {
@@ -325,7 +221,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Introduction to Game Design: Theory & Practice",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "3",
       "schedule": {
@@ -351,7 +247,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Instructional Design of Educational Technology",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "3",
       "schedule": {
@@ -377,7 +273,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Instructional Design of Educational Technology",
       "instructors": [
-        "J Shim"
+        "Jooeun Shim"
       ],
       "credits": "3",
       "schedule": {
@@ -403,7 +299,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Instructional Design of Educational Technology",
       "instructors": [
-        "A Fleurimond"
+        "Ariel Fleurimond"
       ],
       "credits": "3",
       "schedule": {
@@ -429,7 +325,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Introduction to Educational Technology and the Learning Sciences",
       "instructors": [
-        "L Vogelstein"
+        "Lauren Vogelstein"
       ],
       "credits": "3",
       "schedule": {
@@ -455,7 +351,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Cognition and computers",
       "instructors": [
-        "J Shim"
+        "Jooeun Shim"
       ],
       "credits": "3",
       "schedule": {
@@ -481,7 +377,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Ethical issues in technology design",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "3",
       "schedule": {
@@ -507,7 +403,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Student Teaching Practicum in Educational Technology",
       "instructors": [
-        "E Meier"
+        "Ellen Meier"
       ],
       "credits": "3",
       "schedule": {
@@ -533,7 +429,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Integrative Project Seminar",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "0-1",
       "schedule": {
@@ -585,7 +481,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Culture, media and education",
       "instructors": [
-        "M Cerda"
+        "Michael Cerda"
       ],
       "credits": "3",
       "schedule": {
@@ -611,7 +507,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Theory and Programming of Interactive Media",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "3",
       "schedule": {
@@ -715,7 +611,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Tools and Toys for Knowledge Construction",
       "instructors": [
-        "N Holbert"
+        "Nathan Holbert"
       ],
       "credits": "3",
       "schedule": {
@@ -741,7 +637,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Iss: Visual Communication",
       "instructors": [
-        "A Abdelbagi"
+        "Abu Abdelbagi"
       ],
       "credits": "3",
       "schedule": {
@@ -767,7 +663,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Iss: Climate Media & Comms.",
       "instructors": [
-        "O Badaki"
+        "OreOluwa Badaki"
       ],
       "credits": "3",
       "schedule": {
@@ -793,7 +689,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Iss: Embodied Learning/Tech",
       "instructors": [
-        "L Vogelstein"
+        "Lauren Vogelstein"
       ],
       "credits": "3",
       "schedule": {
@@ -819,7 +715,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "AI and Society",
       "instructors": [
-        "M Khreiche"
+        "Mario Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -845,7 +741,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Advanced Design of Educational Games",
       "instructors": [
-        "N Holbert"
+        "Nathan Holbert"
       ],
       "credits": "3",
       "schedule": {
@@ -871,7 +767,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Digital Research Methods: Qualitative Analyses of Online Data",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {
@@ -897,7 +793,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Iss: Scholarly Practice (hybrid)",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {
@@ -923,7 +819,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Internship Seminar",
       "instructors": [
-        "M Khreiche"
+        "Mario Khreiche"
       ],
       "credits": "3",
       "schedule": {
@@ -947,7 +843,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Doctoral Colloquium in Technology, Media and Learning",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {

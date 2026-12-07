@@ -13,7 +13,7 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "title": "Introduction to Game Design: Theory & Practice",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "3",
       "schedule": {
@@ -37,7 +37,7 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "title": "Ethical issues in technology design",
       "instructors": [
-        "J Lee"
+        "Joey Lee"
       ],
       "credits": "3",
       "schedule": {
@@ -61,7 +61,7 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "title": "Iss: Making with AI",
       "instructors": [
-        "P Blikstein"
+        "Paulo Blikstein"
       ],
       "credits": "3",
       "schedule": {
@@ -85,7 +85,7 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "title": "Iss: Designing for Learning",
       "instructors": [
-        "J Kuwata"
+        "Jin Kuwata"
       ],
       "credits": "3",
       "schedule": {
@@ -109,7 +109,7 @@ window.MSTU.catalogs["2026-winter"] = {
       ],
       "title": "Iss: Communicating Research",
       "instructors": [
-        "I Literat"
+        "Ioana Literat"
       ],
       "credits": "3",
       "schedule": {

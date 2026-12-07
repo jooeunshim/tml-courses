@@ -351,7 +351,8 @@
     }
     const d = c.details || {};
     document.title = `${c.code} ${c.title} | ${SITE.title}`;
-    const others = all.filter(x => x.code === c.code && x.id !== c.id);
+    // Same course code and same title. Special topics courses share a code but are different courses.
+    const others = all.filter(x => x.code === c.code && x.title.trim().toLowerCase() === c.title.trim().toLowerCase() && x.id !== c.id);
     const instructorHtml = d.instructorUrl
       ? `<a href="${esc(d.instructorUrl)}">${esc(instructorText(c))}</a>` : esc(instructorText(c));
 

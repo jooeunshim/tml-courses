@@ -20,10 +20,13 @@ touched by this script.
 tools/catalog_rules.json (optional) is applied every time the script runs:
     "exclude"    list of course codes to leave out of the site
                  (e.g. dissertation advisement, independent study)
+    "names"      instructor names as written in the Excel file -> full names
     "overrides"  values that replace what the Excel file says, keyed by course
                  code ("MSTU 6401", all sections) or by code and first section
                  ("MSTU 5199-W1", one row). Fields: sections, instructors,
                  credits, format, location, schedule (list of lines).
+    "semesters"  per-semester lists keyed by semester id: "only" keeps just the
+                 listed code-section rows, "hide" drops the listed rows.
 """
 import json
 import re
@@ -109,6 +112,10 @@ def main():
     rules = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path.exists() else {}
     exclude = {c.strip().upper() for c in rules.get("exclude", [])}
     overrides = {k.strip().upper(): v for k, v in rules.get("overrides", {}).items()}
+    names = {re.sub(r"\s+", " ", k).strip().upper(): v for k, v in rules.get("names", {}).items()}
+    sem_rules = rules.get("semesters", {}).get(semester_id, {})
+    only = {k.strip().upper() for k in sem_rules.get("only", [])}
+    hide = {k.strip().upper() for k in sem_rules.get("hide", [])}
 
     rows = list(ws.iter_rows(values_only=True))
     title = clean(rows[0][0]) if rows and rows[0] else ""
@@ -118,7 +125,7 @@ def main():
     desc_cols = [i for i, h in enumerate(header) if h == "Description"]
     syl_col = col.get("Syllabus")
 
-    courses, seen, warnings, excluded = [], set(), [], []
+    courses, seen, warnings, excluded, hidden = [], set(), [], [], []
     last_syllabus = ""
     for r in rows[header_idx + 1:]:
         if not r or not clean(r[col["Course Code"]]):
@@ -138,14 +145,19 @@ def main():
             warnings.append(f"{code} {'/'.join(sections)}: syllabus cell is not a link ({syllabus[:40]}), ignored")
             syllabus = ""
         last_syllabus = syllabus
+        row_key = f"{code}-{sections[0] if sections else ''}".upper()
         if code.upper() in exclude:
             excluded.append(f"{code} {'/'.join(sections)}")
+            continue
+        if (only and row_key not in only) or row_key in hide:
+            hidden.append(f"{code} {'/'.join(sections)}")
             continue
         ov = {}
         ov.update(overrides.get(code.upper(), {}))
         ov.update(overrides.get(f"{code}-{sections[0] if sections else ''}".upper(), {}))
         sections = [str(x) for x in ov.get("sections", sections)]
         instructors = ov.get("instructors") or split_list(r[col["Instructor"]])
+        instructors = [names.get(re.sub(r"\s+", " ", n).strip().upper(), n) for n in instructors]
         format_raw = ov.get("format", r[col["Format"]])
         if "schedule" in ov:
             lines = [str(x) for x in ov["schedule"]]
@@ -195,6 +207,12 @@ def main():
     print(f"Wrote {len(courses)} courses to {out}")
     for e in excluded:
         print("Excluded by catalog_rules.json:", e)
+    for h in hidden:
+        print(f"Hidden by catalog_rules.json semesters/{semester_id}:", h)
+    if only:
+        listed_keys = {c["key"].upper() for c in courses}
+        for k in sorted(only - listed_keys):
+            print(f"WARNING: '{k}' is in the 'only' list for {semester_id} but is not on the sheet")
     for w in warnings:
         print("WARNING:", w)
 

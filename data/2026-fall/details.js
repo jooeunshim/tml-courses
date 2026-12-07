@@ -22,7 +22,6 @@
 window.MSTU.details["2026-fall"] = {
 
   "MSTU 4037-001": {
-    instructorName: "Jooeun Shim",
     instructorUrl: "",
     tagline: "Design, build, and test your own mobile app that takes on a real social or scientific issue. No prior coding experience needed.",
     cover: "assets/img/courses/mstu-4037/showcase-1.jpg",
@@ -69,7 +68,6 @@ window.MSTU.details["2026-fall"] = {
   },
 
   "MSTU 4083-002": {
-    instructorName: "Jooeun Shim",
     instructorUrl: "",
     tagline: "Learning experience design as a way of thinking. Frame a real learning problem, design for it, and defend your decisions with theory.",
     cover: "assets/img/courses/mstu-4083/snapstory-1.jpg",
@@ -117,8 +115,6 @@ window.MSTU.details["2026-fall"] = {
     ]
   },
 
-  "MSTU 4133-001": {
-    instructorName: "Jooeun Shim"
-  }
+  // "MSTU 4133-001": { tagline: "", highlights: [], stories: [] }
 
 };
