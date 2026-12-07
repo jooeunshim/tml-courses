@@ -533,7 +533,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Theory and Programming of Interactive Media: Lab",
       "instructors": [
-        "D Li"
+        "Daoquan Li"
       ],
       "credits": "3",
       "schedule": {
@@ -559,7 +559,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Theory and Programming of Interactive Media: Lab",
       "instructors": [
-        "Y Du"
+        "Yiran Du"
       ],
       "credits": "3",
       "schedule": {
@@ -585,7 +585,7 @@ window.MSTU.catalogs["2026-fall"] = {
       ],
       "title": "Theory and Programming of Interactive Media: Lab",
       "instructors": [
-        "I Li"
+        "Iva Li"
       ],
       "credits": "3",
       "schedule": {
