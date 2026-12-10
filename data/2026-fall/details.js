@@ -115,6 +115,48 @@ window.MSTU.details["2026-fall"] = {
     ]
   },
 
+  "MSTU 4088-001": {
+    highlights: [
+      {
+        title: "What counts as learning?",
+        text: "Theories of learning are important to articulate because they render some people sensible and intelligent and others not. They are hard to articulate, but when we can foreground how learning is a social, cultural, and historical practice of participation we can begin to counter systematic inequalities built into our learning environments."
+      },
+      {
+        title: "What counts as a technology?",
+        text: "Technologies are not just electronic, digital tools. When we look at technologies as ways to represent ideas, we can start to see how technologies allow us to play with, express, and think about ideas in new ways."
+      },
+      {
+        title: "Midterm Learning in the Wild Project",
+        text: "In groups, critically examine how real people learn out in the wild, outside of traditionally sanctioned learning environments by applying theories of learning from class. Then using these contextualized descriptions of learning, propose a technology that might boost or mitigate challenges found in this real world learning environment."
+      },
+      {
+        title: "Final Poster Presentation",
+        text: "In small groups, present an academic poster that links theories of learning and design as if you were at a research conference. This project builds on the theoretically and contextly specific design work started in the midterm project and practiced throughout the semester."
+      }
+    ]
+  },
+
+  "MSTU 5199-005": {
+    highlights: [
+      {
+        title: "How do we learn with our bodies?",
+        text: "Theories of learning are important to articulate because they render some people sensible and intelligent and others not. And when embodiment is not a part of these theories we tend to forget about how learners feel, get comfortable, and express themselves in multimodal ways. This has dire consequences for who is left out of many learning environments."
+      },
+      {
+        title: "How can we design to amplify the role of embodiment in learning?",
+        text: "There are many ways we can learn to foreground the role of moving bodies in learning environments. For example we can play with the scale of ideas, from drawing squares on a piece of paper to making them on a football field, and sometimes that means changing our views of learning from what individuals can recite on their own to what groups can physically create together."
+      },
+      {
+        title: "Midterm Embodied Learning in the Wild Project",
+        text: "In groups, critically examine how real people use their bodies to learn out in the wild, outside of traditionally sanctioned learning environments. Apply theories of embodied learning from class to amplify the role of embodiment in this real life learning environment."
+      },
+      {
+        title: "Final Exhibit or Experience",
+        text: "In groups, design a museum exhibit or short experience for our class that demonstrates how we might recover embodiment in a specific learning environment. How can we get people to feel or experience the importance of embodied learning in places they might not consider embodied?"
+      }
+    ]
+  },
+
   // "MSTU 4133-001": { tagline: "", highlights: [], stories: [] }
 
 };

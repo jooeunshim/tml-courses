@@ -87,6 +87,13 @@
     if (c.syllabusUrl) return { url: c.syllabusUrl, label: "View syllabus" };
     return null;
   }
+  // Extra detail from the Excel Format cell, e.g. "every other week" from "In-Person (every other week)"
+  function formatNote(c) {
+    const l = (c.formatLabel || "").trim();
+    if (!l || l.toLowerCase() === String(c.format).toLowerCase()) return "";
+    const m = l.match(/\(([^)]*)\)/);
+    return m ? m[1].trim() : l;
+  }
   function hasPage(c) {
     const d = c.details;
     return !!(d && ((d.highlights && d.highlights.length) || (d.stories && d.stories.length) || (d.syllabus && d.syllabus.url) || d.flyer));
@@ -203,7 +210,7 @@
           <thead><tr>
             ${[["code", "Course"], ["title", "Title"], ["instructor", "Instructor"], ["credits", "Credits"],
                ["schedule", "Day & Time"], ["format", "Format"], ["location", "Location"]].map(([k, label]) =>
-              `<th ${state.sort.key === k ? `aria-sort="${state.sort.dir > 0 ? "ascending" : "descending"}"` : ""}>
+              `<th class="col-${k}" ${state.sort.key === k ? `aria-sort="${state.sort.dir > 0 ? "ascending" : "descending"}"` : ""}>
                  <button data-sort="${k}">${label}<span class="arrow">${state.sort.key === k && state.sort.dir < 0 ? "▼" : "▲"}</span></button>
                </th>`).join("")}
           </tr></thead>
@@ -224,14 +231,14 @@
           d.stories && d.stories.length ? `<span class="flag">Stories</span>` : ""
         ].filter(Boolean);
         return `<tr data-id="${esc(c.id)}">
-          <td class="code-cell"><span class="code">${esc(c.code)}<span class="section">${esc(c.sections.length > 3 ? c.sections.length + " sections" : c.sections.join(", "))}</span></span></td>
+          <td class="code-cell fit"><span class="code">${esc(c.code)}<span class="section">${esc(c.sections.length > 3 ? c.sections.length + " sections" : c.sections.join(", "))}</span></span></td>
           <td class="title-cell"><a href="${link("courses", c.id)}">${esc(c.title)}</a>
             ${flags.length ? `<div class="page-flags">${flags.join("")}</div>` : ""}</td>
           <td class="instr" data-label="Instructor">${esc(instructorText(c))}</td>
-          <td class="nowrap" data-label="Credits">${esc(c.credits)}</td>
+          <td class="fit center" data-label="Credits">${esc(c.credits)}</td>
           <td class="when" data-label="When">${esc(c.schedule.label)}${c.schedule.note ? `<br><span class="muted">${esc(c.schedule.note)}</span>` : ""}</td>
-          <td data-label="Format"><span class="badge ${slugFormat(c.format)}">${esc(c.formatLabel || c.format)}</span></td>
-          <td class="nowrap" data-label="Location">${esc(c.location)}</td>
+          <td class="fit" data-label="Format"><span class="badge ${slugFormat(c.format)}">${esc(c.format)}</span>${formatNote(c) ? `<span class="format-note">${esc(formatNote(c))}</span>` : ""}</td>
+          <td class="fit" data-label="Location">${esc(c.location)}</td>
         </tr>`;
       }).join("") : `<tr><td colspan="7" class="empty">No courses match these filters.</td></tr>`;
     };
