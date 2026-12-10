@@ -73,7 +73,7 @@
         <form class="edit-dialog-box" role="dialog" aria-modal="true" aria-labelledby="passTitle">
           <h2 id="passTitle">Edit this course page</h2>
           <p class="muted">Enter the faculty passcode.</p>
-          <input id="passInput" type="password" inputmode="numeric" autocomplete="off" aria-label="Passcode">
+          <input id="passInput" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Passcode">
           <p class="edit-error" id="passError" hidden></p>
           <div class="edit-dialog-actions">
             <button type="button" class="btn ghost" data-act="cancel">Cancel</button>
