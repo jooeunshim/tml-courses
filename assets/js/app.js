@@ -12,11 +12,11 @@
   const FORMATS = ["In-Person", "Online", "Hybrid", "TBA"];
   const MAX_HIGHLIGHTS = 5; // extra highlights in details.js are not shown
 
-  const DEFAULT_SEMESTER = SITE.semesters.some(s => s.id === SITE.defaultSemester)
-    ? SITE.defaultSemester : SITE.semesters[0].id;
+  const defaultSemester = () => (SITE.semesters.some(s => s.id === SITE.defaultSemester)
+    ? SITE.defaultSemester : SITE.semesters[0].id);
 
   const state = {
-    semester: DEFAULT_SEMESTER,
+    semester: defaultSemester(),
     tab: "table",
     courseId: null,
     q: "",
@@ -64,7 +64,7 @@
     });
   }
   async function ensureSemester(id) {
-    if (window.MSTU.catalogs[id]) return;
+    if (window.MSTU.fromSheet || window.MSTU.catalogs[id]) return;
     await loadScript(`data/${id}/catalog.js`);
     try { await loadScript(`data/${id}/details.js`); } catch (e) { /* details are optional */ }
   }
@@ -495,7 +495,7 @@
   // ---------- Router ----------
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-    const sem = SITE.semesters.find(s => s.id === parts[0]) ? parts[0] : DEFAULT_SEMESTER;
+    const sem = SITE.semesters.find(s => s.id === parts[0]) ? parts[0] : defaultSemester();
     const tab = parts[1] === "courses" ? "courses" : "table";
     const id = tab === "courses" ? parts[2] || null : null;
     const changedPage = state.semester !== sem || state.tab !== tab || state.courseId !== id;
@@ -515,6 +515,14 @@
     if (changedPage) { window.scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
   }
 
-  window.addEventListener("hashchange", route);
-  route();
+  // Load from the Google Sheet when data/site.js has a dataUrl, otherwise use the files in data/
+  (async function boot() {
+    if (SITE.dataUrl && window.MSTU.loadFromSheet) {
+      view.innerHTML = `<p class="muted">Loading courses…</p>`;
+      await window.MSTU.loadFromSheet();
+    }
+    state.semester = defaultSemester();
+    window.addEventListener("hashchange", route);
+    route();
+  })();
 })();

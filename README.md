@@ -2,6 +2,17 @@
 
 A small website for promoting MSTU courses in the Technology, Media and Learning (TML) program at Teachers College, Columbia University. It runs on GitHub Pages with plain HTML, CSS, and JavaScript. There is no build step.
 
+## Where the content comes from
+
+The site reads the **TML Course Site Data** Google Sheet through a small Apps Script web app (`dataUrl` in `data/site.js`). Semesters, course tables, course pages, photos, and syllabi are all managed in that sheet, so nobody needs to touch this repository for routine updates:
+
+- Each semester, paste the registrar rows into a new tab and add a row to the Semesters tab.
+- Faculty submit highlights and stories through the Google Form. Tick Show in the Pages tab to publish.
+- Photos and flyers go in the shared Drive folder (one folder per course code). The Photos tab fills itself every night.
+- Syllabi are picked up every night from the program Syllabi folder (`F26_MSTU 4083.003.pdf` style names).
+
+The script is in `tools/apps-script/Code.gs`. `tools/sheet-template/` has the xlsx used to create the sheet. If `dataUrl` is empty or the sheet cannot be reached, the site falls back to the files described below.
+
 ## What is where
 
 | Path | What it holds | Who edits it |

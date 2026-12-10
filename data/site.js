@@ -1,10 +1,13 @@
-// Site settings. To add a new semester:
-//   1. Run tools/excel_to_catalog.py to create data/<id>/catalog.js
-//   2. Copy data/2026-fall/details.js into data/<id>/details.js and fill it in over time
-//   3. Add one line to the semesters list below (oldest first) and point defaultSemester
-//      at the semester that should open when someone visits the site.
+// Site settings.
+//
+// Course content comes from the "TML Course Site Data" Google Sheet when dataUrl is set
+// (the Apps Script web app URL, see tools/apps-script/). Semesters, courses, pages, photos and
+// syllabi are then all managed in the sheet, and the lists below are only a fallback.
+// If dataUrl is empty or the sheet cannot be reached, the site uses the files in data/<semester>/.
 window.MSTU = {
   site: {
+    dataUrl: "https://script.google.com/macros/s/AKfycbxB1cgo7cBB0JEUF5DDDgGAgVIDWlbCjXGDD4SX7BwzoZb4vprY65vXrwmuO87YYgud/exec",
+    photoMaxAgeYears: 3,
     title: "MSTU Courses",
     program: "Technology, Media and Learning (TML)",
     school: "Teachers College, Columbia University",
