@@ -14,6 +14,38 @@
   const padSection = s => (/^\d{1,2}$/.test(s) ? ("00" + s).slice(-3) : s);
   const isTrue = v => String(v).trim().toUpperCase() === "TRUE";
 
+  // Title case for course titles: every word capitalized except short articles, conjunctions,
+  // and prepositions (of, in, with ...) in the middle. Words already written with capitals (AI, STEM) stay as they are.
+  const MINOR = new Set(["a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as", "at", "by", "in", "of", "off",
+    "on", "per", "to", "up", "via", "vs", "with", "from", "into", "onto", "upon", "than"]);
+  function titleCase(text) {
+    let startOfPart = true;
+    return clean(text).split(" ").map(word => {
+      const out = word.split(/([\/-])/).map((part, i) => {
+        if (part === "/" || part === "-") return part;
+        const m = part.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z']*)(.*)$/);
+        if (!m) return part;
+        const [, pre, core, post] = m;
+        let w;
+        if (/^(ii|iii|iv|vi|vii|viii|ix)$/i.test(core)) w = core.toUpperCase();
+        else if (core !== core.toLowerCase()) w = core;
+        else if (!(startOfPart && i === 0) && i === 0 && MINOR.has(core)) w = core;
+        else w = core.charAt(0).toUpperCase() + core.slice(1);
+        return pre + w + post;
+      }).join("");
+      startOfPart = /[:\u2014\u2013]$/.test(word);
+      return out;
+    }).join(" ");
+  }
+
+  // "2027-spring" -> "2026-spring" and its label "Spring 2026"
+  function lastYearOf(semId) {
+    const m = String(semId).match(/^(\d{4})-([a-z]+)$/);
+    if (!m) return null;
+    const id = `${Number(m[1]) - 1}-${m[2]}`;
+    return { id, label: `${m[2].charAt(0).toUpperCase()}${m[2].slice(1)} ${Number(m[1]) - 1}` };
+  }
+
   function splitList(v) {
     return clean(v).split(/[\/\n]/).map(s => s.trim()).filter(Boolean);
   }
@@ -133,18 +165,32 @@
         let location = clean(r["Location"]);
         if (location.toUpperCase() === "ONLINE ONLINE") location = "Online";
 
-        // Syllabus: Syllabi tab (exact section, or the only file for a one-section course), then the course tab column
-        const forCode = syllabi.filter(s => clean(s["Semester id"]) === sem.id && normCode(s["Course code"]) === code);
-        let syl = forCode.find(s => sections.includes(padSection(clean(s["Section"]))));
-        if (!syl && rowsPerCode[code] === 1) {
-          const generic = forCode.filter(s => clean(s["Section"]) === "");
-          if (generic.length === 1) syl = generic[0];
+        // Syllabus: a link typed in the course tab wins. Then this semester's file in the Syllabi folder
+        // (exact section, or the only file for a one-section course). Then last year's file for the same term.
+        const pickSyllabus = (semId, lenient) => {
+          const forCode = syllabi.filter(s => clean(s["Semester id"]) === semId && normCode(s["Course code"]) === code && clean(s["Section"]) !== "?");
+          let found = forCode.find(s => sections.includes(padSection(clean(s["Section"]))));
+          if (!found && rowsPerCode[code] === 1) {
+            const generic = forCode.filter(s => clean(s["Section"]) === "");
+            if (generic.length === 1) found = generic[0];
+            else if (lenient && forCode.length === 1) found = forCode[0];
+          }
+          return found;
+        };
+        const typed = clean(r["Syllabus link (optional)"]);
+        let syllabusUrl = /^https?:/i.test(typed) ? typed : "";
+        let syllabusLabel = "";
+        if (!syllabusUrl) {
+          const now = pickSyllabus(sem.id, false);
+          const prev = lastYearOf(sem.id);
+          const old = !now && prev ? pickSyllabus(prev.id, true) : null;
+          if (now) syllabusUrl = clean(now["Link"]);
+          else if (old) { syllabusUrl = clean(old["Link"]); syllabusLabel = `${prev.label} syllabus`; }
         }
-        const syllabusUrl = syl ? clean(syl["Link"]) : (/^https?:/i.test(clean(r["Syllabus link (optional)"])) ? clean(r["Syllabus link (optional)"]) : "");
 
         const course = {
           id, key: `${code}-${first}`, code, sections,
-          title: clean(r["Course Title"]),
+          title: titleCase(r["Course Title"]),
           instructors,
           credits: clean(r["Credits"]),
           schedule: parseSchedule(r["Days & Time"]),
@@ -153,6 +199,7 @@
           location,
           description: clean(String(r["Description"] || "").replace(/\r/g, "")),
           syllabusUrl,
+          syllabusLabel,
         };
         list.push(course);
 
@@ -223,35 +270,62 @@
     return { semesters, catalogs, details };
   }
 
-  window.MSTU.loadFromSheet = async function () {
+  const STORE_KEY = "tml-course-site-data";
+  let lastSignature = "";
+
+  function apply(data) {
     const site = window.MSTU.site;
-    if (!site.dataUrl) return false;
+    const out = build(data, site);
+    site.semesters = out.semesters.map(s => ({ id: s.id, label: s.label, dates: s.dates }));
+    const def = out.semesters.find(s => s.isDefault);
+    site.defaultSemester = def ? def.id : out.semesters[out.semesters.length - 1].id;
+    if (data.updated) {
+      const d = new Date(data.updated);
+      if (!isNaN(d)) site.lastUpdated = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    }
+    window.MSTU.catalogs = out.catalogs;
+    window.MSTU.details = out.details;
+    window.MSTU.fromSheet = true;
+    lastSignature = JSON.stringify(data.tabs || {});
+  }
+
+  // The copy saved on this browser's last visit, so returning visitors see the site at once
+  window.MSTU.loadCachedSheet = function () {
     try {
-      // Give up after 12 seconds and use the local files, so a slow response never leaves a blank page
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch(site.dataUrl, { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      const out = build(data, site);
-      site.semesters = out.semesters.map(s => ({ id: s.id, label: s.label, dates: s.dates }));
-      const def = out.semesters.find(s => s.isDefault);
-      site.defaultSemester = def ? def.id : out.semesters[out.semesters.length - 1].id;
-      if (data.updated) {
-        const d = new Date(data.updated);
-        if (!isNaN(d)) site.lastUpdated = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-      }
-      window.MSTU.catalogs = out.catalogs;
-      window.MSTU.details = out.details;
-      window.MSTU.fromSheet = true;
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (!saved || !saved.data || Date.now() - saved.at > 30 * 24 * 3600 * 1000) return false;
+      apply(saved.data);
       return true;
     } catch (err) {
-      console.warn("Could not load the course sheet, using the files in data/ instead.", err);
+      try { localStorage.removeItem(STORE_KEY); } catch (e) { /* storage blocked */ }
       return false;
     }
   };
 
+  // Fetches the sheet. Resolves to { ok, changed }; changed is true when the content differs from what is shown.
+  window.MSTU.loadFromSheet = async function (opts) {
+    const site = window.MSTU.site;
+    if (!site.dataUrl) return { ok: false, changed: false };
+    const o = opts || {};
+    try {
+      // Give up after a while and keep what is on screen (or the local files), so a slow response never leaves a blank page
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), o.timeout || 15000);
+      const url = o.fresh ? site.dataUrl + (site.dataUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now() : site.dataUrl;
+      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const before = lastSignature;
+      apply(data);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* storage full or blocked */ }
+      return { ok: true, changed: lastSignature !== before };
+    } catch (err) {
+      console.warn("Could not load the course sheet.", err);
+      return { ok: false, changed: false };
+    }
+  };
+
   // exposed for testing
-  window.MSTU._sheetInternals = { build, parseSchedule };
+  window.MSTU._sheetInternals = { build, parseSchedule, titleCase, lastYearOf };
 })();

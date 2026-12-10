@@ -86,10 +86,11 @@ function setup() {
   writeReadme_();
   log.push('Header rows protected (Sheets asks before anyone changes them). README tab updated.');
 
-  // 4. Triggers: only the nightly sync
+  // 4. Triggers: the nightly sync and the cache refresh
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('syncAll').timeBased().everyDays(1).atHour(CONFIG.SYNC_HOUR).create();
-  log.push('Nightly sync installed.');
+  ScriptApp.newTrigger('warmCache').timeBased().everyMinutes(10).create();
+  log.push('Nightly sync and cache refresh installed.');
 
   // 5. First sync
   const result = syncAll();
@@ -473,6 +474,8 @@ function writeReadme_() {
     '# Syllabi',
     'Linked automatically every night from the Syllabi folder (Syllabi > AY 26-27 > Fall 2026). Name files like F26_MSTU 4083.001.pdf.',
     'The section number after the dot is needed only when a course has several sections. Files must be shared as Anyone with the link.',
+    'Until a course has a syllabus for the new semester, the site shows last year\'s syllabus for the same term and says which semester it is from.',
+    'A link typed in the Syllabus link column of a semester tab is used before the Syllabi folder (for example a course website).',
     'TML site > Sync syllabi and photos now runs the same update right away.',
     '',
     '# Course pages',
@@ -494,10 +497,48 @@ function writeReadme_() {
 /* ------------------------------------------------------------------ web app for the site */
 
 function doGet() {
-  const cache = CacheService.getScriptCache();
-  const cached = cache.get('site-json');
+  const cached = cacheGet_();
   if (cached) return json_(cached);
+  const body = buildSiteJson_();
+  cachePut_(body);
+  return json_(body);
+}
 
+/* Every 10 minutes: rebuild the cached copy if an edit cleared it, so visitors rarely wait for the sheet to be read */
+function warmCache() {
+  if (!cacheGet_()) cachePut_(buildSiteJson_());
+}
+
+/* The cached copy is split into pieces (a cache value holds at most 100 KB). Removing 'site-json' clears it. */
+const CACHE_KEY = 'site-json';
+const CACHE_SECONDS = 21600;   // 6 hours; any sheet edit, page save, or sync clears it sooner
+function cachePut_(body) {
+  const size = 30000;
+  const parts = {};
+  const n = Math.ceil(body.length / size);
+  for (let i = 0; i < n; i++) parts[CACHE_KEY + '-' + i] = body.substr(i * size, size);
+  try {
+    const cache = CacheService.getScriptCache();
+    cache.putAll(parts, CACHE_SECONDS);
+    cache.put(CACHE_KEY, String(n), CACHE_SECONDS);
+  } catch (e) { Logger.log('cachePut_: ' + e.message); }
+}
+function cacheGet_() {
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get(CACHE_KEY) || 0);
+  if (!n) return null;
+  const keys = [];
+  for (let i = 0; i < n; i++) keys.push(CACHE_KEY + '-' + i);
+  const got = cache.getAll(keys);
+  let out = '';
+  for (let i = 0; i < keys.length; i++) {
+    if (got[keys[i]] == null) return null;
+    out += got[keys[i]];
+  }
+  return out;
+}
+
+function buildSiteJson_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const tabs = {};
   ss.getSheets().forEach(sh => {
@@ -516,9 +557,7 @@ function doGet() {
     });
     tabs[name] = [head].concat(rows);
   });
-  const body = JSON.stringify({ updated: new Date().toISOString(), tabs: tabs });
-  try { cache.put('site-json', body, 300); } catch (e) { /* too large to cache, fine */ }
-  return json_(body);
+  return JSON.stringify({ updated: new Date().toISOString(), tabs: tabs });
 }
 
 function json_(text) {

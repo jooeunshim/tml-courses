@@ -84,7 +84,7 @@
   function syllabusOf(c) {
     const d = c.details || {};
     if (d.syllabus && d.syllabus.url) return d.syllabus;
-    if (c.syllabusUrl) return { url: c.syllabusUrl, label: "View syllabus" };
+    if (c.syllabusUrl) return { url: c.syllabusUrl, label: c.syllabusLabel ? `View ${c.syllabusLabel}` : "View syllabus", note: c.syllabusLabel || "" };
     return null;
   }
   // Extra detail from the Excel Format cell, e.g. "every other week" from "In-Person (every other week)"
@@ -226,7 +226,7 @@
         const syl = syllabusOf(c);
         const flags = [
           hasPage(c) ? `<span class="flag">Course page</span>` : "",
-          syl ? `<a class="flag" href="${esc(syl.url)}" target="_blank" rel="noopener" title="Open the syllabus in a new tab">Syllabus</a>` : "",
+          syl ? `<a class="flag" href="${esc(syl.url)}" target="_blank" rel="noopener" title="${esc(syl.note ? "Open the " + syl.note + " in a new tab" : "Open the syllabus in a new tab")}">Syllabus</a>` : "",
           d.flyer ? `<span class="flag">Flyer</span>` : "",
           d.stories && d.stories.length ? `<span class="flag">Stories</span>` : ""
         ].filter(Boolean);
@@ -460,14 +460,15 @@
     initStrips();
 
     // Faculty editing (only when the site is reading the Google Sheet)
-    if (window.MSTU.fromSheet && window.MSTU.editor && SITE.dataUrl) {
+    if (window.MSTU.fromSheet && window.MSTU.editor && SITE.dataUrl && !window.MSTU.previewMode) {
       view.insertAdjacentHTML("beforeend",
         `<div class="edit-footer"><button type="button" class="edit-link" id="editPage">Edit this page</button></div>`);
       $("#editPage").addEventListener("click", () => window.MSTU.editor.open(c, {
         view,
+        semester: state.semester,
         onCancel: () => { renderCourse(id); window.scrollTo(0, 0); },
         onSaved: async () => {
-          await window.MSTU.loadFromSheet();
+          await window.MSTU.loadFromSheet({ fresh: true, timeout: 30000 });
           renderSidebar();
           renderCourse(id);
           window.scrollTo(0, 0);
@@ -531,11 +532,56 @@
     if (changedPage) { window.scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
   }
 
-  // Load from the Google Sheet when data/site.js has a dataUrl, otherwise use the files in data/
+  // Preview of unsaved edits, opened from the editor in a new tab: copy the opener's data and swap in the draft
+  function startPreview() {
+    if (!new URLSearchParams(location.search).has("preview")) return false;
+    try {
+      const op = window.opener && window.opener.MSTU;
+      const draft = op && op.editor && op.editor.previewData && op.editor.previewData();
+      if (!draft) return false;
+      const clone = x => JSON.parse(JSON.stringify(x));
+      SITE.semesters = clone(op.site.semesters);
+      SITE.defaultSemester = op.site.defaultSemester;
+      SITE.lastUpdated = op.site.lastUpdated;
+      window.MSTU.catalogs = clone(op.catalogs);
+      window.MSTU.details = clone(op.details);
+      (window.MSTU.details[draft.semester] = window.MSTU.details[draft.semester] || {})[draft.courseKey] = draft.details;
+      window.MSTU.fromSheet = true;
+      window.MSTU.previewMode = true;
+      document.body.classList.add("is-preview");
+      document.body.insertAdjacentHTML("afterbegin", `
+        <div class="preview-bar" role="status">
+          <span><strong>Preview.</strong> These changes are not saved yet. Go back to the editor and press Save to publish them.</span>
+          <button type="button" class="btn primary" id="previewBack">Back to the editor</button>
+        </div>`);
+      const fit = () => document.body.style.setProperty("--preview-h", $(".preview-bar").offsetHeight + "px");
+      fit(); window.addEventListener("resize", fit);
+      $("#previewBack").addEventListener("click", () => {
+        try { window.opener.focus(); } catch (e) { /* opener gone */ }
+        window.close();
+      });
+      document.title = "Preview | " + SITE.title;
+      return true;
+    } catch (err) {
+      console.warn("Preview data not available.", err);
+      return false;
+    }
+  }
+
+  // Load from the Google Sheet when data/site.js has a dataUrl, otherwise use the files in data/.
+  // A returning visitor sees the copy saved on the last visit at once; the sheet is then checked in the background.
   (async function boot() {
-    if (SITE.dataUrl && window.MSTU.loadFromSheet) {
-      view.innerHTML = `<p class="muted">Loading courses…</p>`;
-      await window.MSTU.loadFromSheet();
+    const preview = startPreview();
+    if (!preview && SITE.dataUrl && window.MSTU.loadFromSheet) {
+      const shown = window.MSTU.loadCachedSheet && window.MSTU.loadCachedSheet();
+      if (shown) {
+        window.MSTU.loadFromSheet({ timeout: 30000 }).then(r => {
+          if (r && r.ok && r.changed && !document.querySelector(".editor-root")) route();
+        });
+      } else {
+        view.innerHTML = `<p class="muted">Loading courses…</p>`;
+        await window.MSTU.loadFromSheet();
+      }
     }
     state.semester = defaultSemester();
     window.addEventListener("hashchange", route);

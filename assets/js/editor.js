@@ -156,7 +156,7 @@
           <div>
             <div class="eyebrow">Editing · ${esc(course.code)}</div>
             <h1>${esc(course.title)}</h1>
-            <p class="muted">Changes go live on the site when you press Save. Course times, rooms, and the description come from the registrar and are not edited here.</p>
+            <p class="muted">Preview shows the page with your changes in a new tab. Nothing is published until you press Save, and then it shows on the site right away. Course times, rooms, and the description come from the registrar and are not edited here.</p>
           </div>
         </div>
 
@@ -216,6 +216,7 @@
         <div class="editor-actions">
           <span class="edit-status" id="edStatus" aria-live="polite"></span>
           <button type="button" class="btn ghost" data-act="cancel">Cancel</button>
+          <button type="button" class="btn ghost" id="edPreview" title="Opens the page with your changes in a new tab. Nothing is saved.">Preview</button>
           <button type="button" class="btn primary" id="edSave">Save</button>
         </div>
       </div>`;
@@ -226,8 +227,17 @@
     const grow = el => { el.style.height = "auto"; el.style.height = (el.scrollHeight + 2) + "px"; };
     root.querySelectorAll("textarea").forEach(grow);
     root.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") grow(e.target); });
-    const status = (msg, isError) => { const el = $("#edStatus"); el.textContent = msg || ""; el.classList.toggle("error", !!isError); };
-    root.addEventListener("input", () => { st.dirty = true; });
+    const status = (msg, kind) => {
+      const el = $("#edStatus");
+      el.textContent = msg || "";
+      el.classList.toggle("error", kind === true || kind === "error");
+      el.classList.toggle("pending", kind === "pending");
+    };
+    const markDirty = () => {
+      st.dirty = true;
+      if (!st.saving) status("Not saved yet. Press Save to publish your changes.", "pending");
+    };
+    root.addEventListener("input", markDirty);
 
     function drawPhotos() {
       const items = st.photos.map((p, i) => `
@@ -270,23 +280,57 @@
         return;
       }
       if (b.dataset.act === "cancel") { leave(); return; }
-      if (b.dataset.photo !== undefined) { const p = st.photos[+b.dataset.photo]; p.removed = !p.removed; st.dirty = true; drawPhotos(); }
-      if (b.dataset.added !== undefined) { const [p] = st.added.splice(+b.dataset.added, 1); URL.revokeObjectURL(p.url); st.dirty = true; drawPhotos(); }
-      if (b.dataset.clear === "cover") { e.stopPropagation(); st.cover = null; st.coverNew = null; st.dirty = true; drawCover(); }
-      if (b.dataset.clear === "flyer") { e.stopPropagation(); st.flyer = null; st.flyerNew = null; st.flyerChanged = true; st.dirty = true; drawFlyer(); }
+      if (b.dataset.photo !== undefined) { const p = st.photos[+b.dataset.photo]; p.removed = !p.removed; markDirty(); drawPhotos(); }
+      if (b.dataset.added !== undefined) { const [p] = st.added.splice(+b.dataset.added, 1); URL.revokeObjectURL(p.url); markDirty(); drawPhotos(); }
+      if (b.dataset.clear === "cover") { e.stopPropagation(); st.cover = null; st.coverNew = null; markDirty(); drawCover(); }
+      if (b.dataset.clear === "flyer") { e.stopPropagation(); st.flyer = null; st.flyerNew = null; st.flyerChanged = true; markDirty(); drawFlyer(); }
     });
 
     wireDrop($("#dzPhotos"), { multiple: true, accept: isImageFile, onFiles: files => {
       files.forEach(f => st.added.push({ file: f, url: URL.createObjectURL(f) }));
-      st.dirty = true; drawPhotos();
+      markDirty(); drawPhotos();
     } });
     wireDrop($("#dzCover"), { multiple: false, accept: isImageFile, onFiles: ([f]) => {
-      st.coverNew = { file: f, url: URL.createObjectURL(f) }; st.dirty = true; drawCover();
+      st.coverNew = { file: f, url: URL.createObjectURL(f) }; markDirty(); drawCover();
     } });
     wireDrop($("#dzFlyer"), { multiple: false, accept: isFlyerFile, onFiles: ([f]) => {
       const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
-      st.flyerNew = { file: f, url: isPdf ? "" : URL.createObjectURL(f), isPdf }; st.flyerChanged = true; st.dirty = true; drawFlyer();
+      st.flyerNew = { file: f, url: isPdf ? "" : URL.createObjectURL(f), isPdf }; st.flyerChanged = true; markDirty(); drawFlyer();
     } });
+
+    // What the preview tab shows: the same shape the site builds from the sheet
+    function draft() {
+      const val = sel => (root.querySelector(sel).value || "").trim();
+      const highlights = [0, 1, 2, 3, 4]
+        .map(i => ({ title: val(`[data-hl-title="${i}"]`), text: val(`[data-hl-text="${i}"]`) }))
+        .filter(h => h.title || h.text);
+      const photos = st.photos.filter(p => !p.removed).map(p => ({ src: p.src, alt: "" }))
+        .concat(st.added.map(p => ({ src: p.url, alt: "" })));
+      const d = {};
+      if (val("#edTagline")) d.tagline = val("#edTagline");
+      if (highlights.length) d.highlights = highlights;
+      const storyTitle = val("#edStoryTitle"), storyText = val("#edStoryText");
+      if (storyTitle || storyText || photos.length) d.stories = [{ title: storyTitle || "From the classroom", text: storyText, photos }];
+      const cover = st.coverNew ? st.coverNew.url : st.cover ? st.cover.src : (photos[0] && photos[0].src);
+      if (cover) d.cover = cover;
+      const f = st.flyerNew || st.flyer;
+      if (f) {
+        if (f.isPdf) {
+          if (st.flyerNew && !st.flyerNew.pdfUrl) st.flyerNew.pdfUrl = URL.createObjectURL(st.flyerNew.file);
+          d.flyer = { pdf: st.flyerNew ? st.flyerNew.pdfUrl : f.link };
+        } else {
+          d.flyer = { image: f.url || f.src };
+        }
+      }
+      return { semester: opts.semester, courseKey: course.key, courseId: course.id, details: d };
+    }
+    window.MSTU.editor.previewData = draft;
+    $("#edPreview").addEventListener("click", () => {
+      const url = location.pathname + "?preview=" + Date.now() + "#/" + opts.semester + "/courses/" + course.id;
+      const w = window.open(url, "tml-preview");
+      if (!w) { status("Your browser blocked the preview tab. Allow pop-ups for this site and try again.", "error"); return; }
+      status(st.dirty ? "Preview opened in a new tab. Not saved yet. Press Save to publish your changes." : "Preview opened in a new tab.", st.dirty ? "pending" : "");
+    });
 
     const beforeUnload = e => { if (st.dirty && !st.saving) { e.preventDefault(); e.returnValue = ""; } };
     window.addEventListener("beforeunload", beforeUnload);
@@ -294,6 +338,7 @@
     function leave() {
       if (st.dirty && !confirmLeave()) return;
       window.removeEventListener("beforeunload", beforeUnload);
+      window.MSTU.editor.previewData = null;
       opts.onCancel();
     }
     function confirmLeave() { return window.confirm("Leave without saving your changes?"); }
@@ -340,6 +385,7 @@
         status("Saved. Loading the updated page…");
         st.dirty = false;
         window.removeEventListener("beforeunload", beforeUnload);
+        window.MSTU.editor.previewData = null;
         await opts.onSaved();
       } catch (ex) {
         if (/passcode/i.test(ex.message)) clearPass();

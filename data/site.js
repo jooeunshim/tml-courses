@@ -17,6 +17,7 @@ window.MSTU = {
     // Links shown at the bottom of the sidebar
     links: [
       { label: "TML program website", url: "https://www.tc.columbia.edu/mathematics-science-and-technology/technology-media-and-learning/" },
+      { label: "TML Instagram", url: "https://www.instagram.com/tc__tml/" },
       { label: "TC course catalog", url: "https://www.tc.columbia.edu/academics/courses/" }
     ],
     // dates: shown on every course page of that semester unless the course sets its own
