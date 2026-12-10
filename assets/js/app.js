@@ -579,8 +579,16 @@
           if (r && r.ok && r.changed && !document.querySelector(".editor-root")) route();
         });
       } else {
-        view.innerHTML = `<p class="muted">Loading courses…</p>`;
+        view.innerHTML = `
+          <div class="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Loading courses…</p>
+            <p class="muted loading-more" hidden>Still loading. The first visit can take up to 10 seconds.</p>
+          </div>`;
+        // the extra line appears only when loading is slow, so fast visits never see it
+        const slow = setTimeout(() => { const m = view.querySelector(".loading-more"); if (m) m.hidden = false; }, 3000);
         await window.MSTU.loadFromSheet();
+        clearTimeout(slow);
       }
     }
     state.semester = defaultSemester();

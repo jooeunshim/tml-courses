@@ -244,6 +244,13 @@ a.flag:hover { background: var(--accent); color: #fff; }
 
 .note { background: #fbfaf6; border: 1px dashed #d6d2c4; border-radius: var(--radius); padding: 16px 18px; color: var(--muted); font-size: 14px; }
 
+/* ---------- Loading ---------- */
+.loading { display: grid; justify-items: center; gap: 6px; padding: 18vh 20px 0; text-align: center; color: var(--ink); }
+.loading p { margin: 0; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .9s linear infinite; margin-bottom: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
 /* ---------- Faculty editing ---------- */
 .edit-footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); text-align: right; }
 .edit-link { background: none; border: 0; color: var(--muted); font: 600 13px var(--sans); cursor: pointer; text-decoration: underline; padding: 4px 0; }
