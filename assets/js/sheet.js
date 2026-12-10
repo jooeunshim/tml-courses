@@ -174,9 +174,23 @@
           const hint = clean(p["Instructor (optional)"]).toLowerCase();
           return !hint || lowerInstr.some(n => n.includes(hint));
         });
-        const pics = myPhotos.filter(p => clean(p["Type"]).toLowerCase() !== "flyer")
+        const typeOf = p => clean(p["Type"]).toLowerCase();
+        const pics = myPhotos.filter(p => typeOf(p) !== "flyer" && typeOf(p) !== "cover")
           .map(p => ({ src: imageUrl(p["Image link"]), alt: clean(p["Note"]) || `Class photo from ${code}` }));
-        const flyerRow = myPhotos.find(p => clean(p["Type"]).toLowerCase() === "flyer");
+        const flyerRow = myPhotos.find(p => typeOf(p) === "flyer");
+        const explicitCover = page ? clean(page["Cover photo link (optional)"]) : "";
+
+        // what the on-page editor starts from (links exactly as stored in the sheet)
+        course.edit = {
+          tagline: page ? clean(page["Tagline"]) : "",
+          highlights: [1, 2, 3, 4, 5].map(i => ({ title: page ? clean(page[`Highlight ${i} title`]) : "", text: page ? clean(page[`Highlight ${i} text`]) : "" })),
+          storyTitle: page ? clean(page["Story title"]) : "",
+          storyText: page ? clean(page["Story text"]) : "",
+          photos: myPhotos.filter(p => typeOf(p) !== "flyer" && typeOf(p) !== "cover").map(p => ({ link: clean(p["Image link"]), src: imageUrl(p["Image link"]) })),
+          cover: explicitCover ? { link: explicitCover, src: imageUrl(explicitCover) } : null,
+          flyer: flyerRow ? { link: clean(flyerRow["Image link"]), src: imageUrl(flyerRow["Image link"]),
+                              isPdf: !(/thumbnail\?/.test(clean(flyerRow["Image link"])) || /\.(png|jpe?g|webp|gif)$/i.test(clean(flyerRow["Image link"]))) } : null,
+        };
 
         if (!page && !pics.length && !flyerRow) return;
         const d = {};
@@ -194,7 +208,7 @@
         if (storyTitle || storyText || pics.length) {
           d.stories = [{ title: storyTitle || "From the classroom", text: storyText, photos: pics }];
         }
-        const cover = page && clean(page["Cover photo link (optional)"]) ? imageUrl(page["Cover photo link (optional)"]) : (pics[0] && pics[0].src);
+        const cover = explicitCover ? imageUrl(explicitCover) : (pics[0] && pics[0].src);
         if (cover) d.cover = cover;
         if (flyerRow) {
           const link = clean(flyerRow["Image link"]);

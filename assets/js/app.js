@@ -458,6 +458,22 @@
       document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" });
     }));
     initStrips();
+
+    // Faculty editing (only when the site is reading the Google Sheet)
+    if (window.MSTU.fromSheet && window.MSTU.editor && SITE.dataUrl) {
+      view.insertAdjacentHTML("beforeend",
+        `<div class="edit-footer"><button type="button" class="edit-link" id="editPage">Edit this page</button></div>`);
+      $("#editPage").addEventListener("click", () => window.MSTU.editor.open(c, {
+        view,
+        onCancel: () => { renderCourse(id); window.scrollTo(0, 0); },
+        onSaved: async () => {
+          await window.MSTU.loadFromSheet();
+          renderSidebar();
+          renderCourse(id);
+          window.scrollTo(0, 0);
+        },
+      }));
+    }
   }
 
   // ---------- Lightbox ----------

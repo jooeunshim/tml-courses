@@ -8,6 +8,9 @@
  *                  from the shared photo folder, copies new form submissions into Pages.
  *   - doGet()      the web app the site reads. Returns every tab (except README and Form
  *                  responses) as JSON, without hidden rows.
+ *   - doPost()     the "Edit this page" feature on the site: checks the edit passcode, saves
+ *                  photos to the shared Drive folder and page text to the Pages tab.
+ *                  Set the passcode once with the menu TML site > Set edit passcode.
  *
  * Paste this whole file into Extensions > Apps Script, save, choose setup, press Run.
  */
@@ -20,9 +23,11 @@ const CONFIG = {
   // Any syllabus PDF inside a semester folder. Used only to find the Syllabi folder.
   KNOWN_SYLLABUS_FILE_ID: '1Va6D8ug1IxNun_jaw-crQR00Qfwehga6',
   FORM_TITLE: 'TML course page: highlights and stories',
+  SITE_URL: 'https://jooeunshim.github.io/tml-courses/',   // update after moving the site to a TML account
   NEW_PHOTOS_VISIBLE: true,   // photos found in the shared folder show on the site unless unticked
   SYNC_HOUR: 5,               // nightly sync time (hour, spreadsheet time zone)
-  SKIP_TABS: ['README', 'Form responses'],
+  SKIP_TABS: ['README', 'Form responses', 'History'],
+  MAX_PASSCODE_TRIES: 5,      // wrong passcodes allowed per 15 minutes before editing pauses
 };
 
 const PAGES_HEADER = ['Show', 'Course code', 'Course title (special topics only)', 'Instructor', 'Tagline',
@@ -36,9 +41,15 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('TML site')
     .addItem('Sync now', 'syncAll')
     .addItem('Show form link', 'showFormLink')
+    .addItem('Set edit passcode', 'setEditPasscode')
     .addSeparator()
     .addItem('Run setup again', 'setup')
     .addToUi();
+}
+
+/* Any edit in the sheet clears the web app cache, so the site shows the change on the next visit */
+function onEdit() {
+  CacheService.getScriptCache().remove('site-json');
 }
 
 /* ------------------------------------------------------------------ setup */
@@ -111,7 +122,8 @@ function showFormLink() {
 function buildForm_() {
   const form = FormApp.create(CONFIG.FORM_TITLE);
   form.setDescription(
-    'Share what makes your course worth taking. This appears on the TML course site after a quick check.\n' +
+    'Use this form to add or update your course page on the TML course site:\n' + CONFIG.SITE_URL + '\n\n' +
+    'Share what makes your course worth taking. Your page is updated after a quick check.\n' +
     'Fill in only what you want to show. You can submit again any time to update your page.\n\n' +
     'Photos and flyers: upload them to the shared Drive folder, in a folder named with your course code (e.g. MSTU 4133):\n' +
     'https://drive.google.com/drive/folders/' + CONFIG.PHOTOS_FOLDER_ID + '\n' +
@@ -238,7 +250,7 @@ function syncPhotos_() {
         const isImage = mime.indexOf('image/') === 0;
         const isPdf = mime === 'application/pdf';
         if (!isImage && !isPdf) continue;
-        const type = (isPdf || /flyer/i.test(f.getName())) ? 'flyer' : 'photo';
+        const type = /^cover[-_ ]/i.test(f.getName()) ? 'cover' : (isPdf || /flyer/i.test(f.getName())) ? 'flyer' : 'photo';
         const link = isImage ? 'https://drive.google.com/thumbnail?id=' + f.getId() + '&sz=w1600' : f.getUrl();
         const show = link in prevShow ? prevShow[link] : CONFIG.NEW_PHOTOS_VISIBLE;
         found.push({ 'Show': show, 'Course code': code, 'Instructor (optional)': hint, 'Type': type,
@@ -334,6 +346,177 @@ function doGet() {
 
 function json_(text) {
   return ContentService.createTextOutput(text).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ------------------------------------------------------------------ editing from the site */
+
+function setEditPasscode() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Edit passcode', 'Passcode faculty type on the site to edit a course page:', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const code = r.getResponseText().trim();
+  if (!code) { ui.alert('The passcode was not changed.'); return; }
+  PropertiesService.getScriptProperties().setProperty('EDIT_PASSCODE', code);
+  CacheService.getScriptCache().remove('edit-fails');
+  ui.alert('Edit passcode saved.');
+}
+
+function doPost(e) {
+  let req;
+  try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Bad request.' }); }
+  try {
+    checkPasscode_(req.passcode);
+    if (req.action === 'verify') return out_({ ok: true });
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      if (req.action === 'upload') return out_(handleUpload_(req));
+      if (req.action === 'save') return out_(handleSave_(req));
+    } finally {
+      lock.releaseLock();
+    }
+    return out_({ ok: false, error: 'Unknown action.' });
+  } catch (err) {
+    return out_({ ok: false, error: err.message });
+  }
+}
+
+function out_(obj) { return json_(JSON.stringify(obj)); }
+
+function checkPasscode_(given) {
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get('edit-fails') || 0);
+  if (fails >= CONFIG.MAX_PASSCODE_TRIES) throw new Error('Too many wrong passcodes. Please try again in 15 minutes.');
+  const real = PropertiesService.getScriptProperties().getProperty('EDIT_PASSCODE');
+  if (!real) throw new Error('Editing is not set up yet.');
+  if (String(given || '').trim() !== real) {
+    cache.put('edit-fails', String(fails + 1), 900);
+    throw new Error('Wrong passcode.');
+  }
+}
+
+function lastName_(instructors) {
+  const first = String((instructors || [])[0] || '').trim();
+  return first ? first.split(/\s+/).pop() : '';
+}
+
+/* Drive folder for uploads from the site: "<code> <last name>", e.g. "MSTU 4037 Shim" */
+function courseFolder_(code, instructors) {
+  const root = DriveApp.getFolderById(CONFIG.PHOTOS_FOLDER_ID);
+  const name = (code + ' ' + lastName_(instructors)).trim();
+  const it = root.getFoldersByName(name);
+  return it.hasNext() ? it.next() : root.createFolder(name);
+}
+
+function handleUpload_(req) {
+  const code = String(req.code || '').trim();
+  if (!/^[A-Z]{4} \d{4}$/.test(code)) throw new Error('Unknown course.');
+  if (!req.data) throw new Error('No file.');
+  const kind = ['photo', 'cover', 'flyer'].indexOf(req.kind) !== -1 ? req.kind : 'photo';
+  const prefix = kind === 'photo' ? '' : kind + '-';
+  const safe = String(req.name || 'upload').replace(/[^A-Za-z0-9._ -]/g, '_').slice(-80);
+  const blob = Utilities.newBlob(Utilities.base64Decode(req.data), req.mime || 'application/octet-stream', prefix + safe);
+  const file = courseFolder_(code, req.instructors).createFile(blob);
+  const isImage = file.getMimeType().indexOf('image/') === 0;
+  const link = isImage ? 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1600' : file.getUrl();
+
+  const sh = sheet_('Photos');
+  const row = lastDataRow_(sh, 2) + 1;
+  const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  sh.getRange(row, 2, 1, 8).setNumberFormat('@');
+  sh.getRange(row, 1, 1, 9).setValues([[true, code, lastName_(req.instructors), kind, file.getName(), link, today, 'drive', '']]);
+  sh.getRange(row, 1).insertCheckboxes();
+  return { ok: true, link: link };
+}
+
+function matchesCourse_(rowCode, rowWho, code, instructors) {
+  if (String(rowCode).trim().toUpperCase() !== code) return false;
+  const who = String(rowWho || '').trim().toLowerCase();
+  if (!who) return true;
+  return (instructors || []).some(n => String(n).toLowerCase().indexOf(who) !== -1);
+}
+
+function handleSave_(req) {
+  const code = String(req.code || '').trim();
+  if (!/^[A-Z]{4} \d{4}$/.test(code)) throw new Error('Unknown course.');
+  const instructors = req.instructors || [];
+  const lowerInstr = instructors.map(n => String(n).toLowerCase());
+  const title = String(req.title || '').replace(/^iss:\s*/i, '').trim();
+  const isSpecialTopic = /^iss:/i.test(String(req.title || ''));
+  const page = req.page || {};
+  const tz = Session.getScriptTimeZone();
+  const now = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+
+  // 1. Pages: update the newest ticked row for this course and instructor, or add one
+  const pages = sheet_('Pages');
+  const values = pages.getDataRange().getValues();
+  const head = values[0].map(String);
+  const c = name => head.indexOf(name);
+  let target = -1, targetTime = -1;
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    if (r[c('Show')] !== true) continue;
+    if (String(r[c('Course code')]).trim().toUpperCase() !== code) continue;
+    const who = String(r[c('Instructor')] || '').trim().toLowerCase();
+    if (who && lowerInstr.indexOf(who) === -1) continue;
+    const t = String(r[c('Course title (special topics only)')] || '').replace(/^iss:\s*/i, '').trim().toLowerCase();
+    const tk = title.toLowerCase();
+    if (t && tk.indexOf(t) === -1 && t.indexOf(tk) === -1) continue;
+    const time = r[c('Submitted')] instanceof Date ? r[c('Submitted')].getTime() : (Date.parse(r[c('Submitted')]) || 0);
+    if (time >= targetTime) { target = i; targetTime = time; }
+  }
+  const row = {};
+  head.forEach(h => { row[h] = ''; });
+  if (target !== -1) {
+    head.forEach((h, j) => { row[h] = values[target][j]; });
+    const hist = sheet_('History');
+    if (hist.getLastRow() === 0) hist.appendRow(['Saved', 'Course code', 'Instructor', 'Previous version']);
+    hist.appendRow([now, code, row['Instructor'], JSON.stringify(row)]);
+  } else {
+    row['Course code'] = code;
+    row['Instructor'] = instructors[0] || '';
+    row['Course title (special topics only)'] = isSpecialTopic ? title : '';
+  }
+  row['Show'] = true;
+  row['Tagline'] = String(page.tagline || '').trim();
+  const hl = Array.isArray(page.highlights) ? page.highlights.slice(0, 5) : [];
+  for (let i = 1; i <= 5; i++) {
+    const h = hl[i - 1] || {};
+    row['Highlight ' + i + ' title'] = String(h.title || '').trim();
+    row['Highlight ' + i + ' text'] = String(h.text || '').trim();
+  }
+  row['Story title'] = String(page.storyTitle || '').trim();
+  row['Story text'] = String(page.storyText || '').trim();
+  row['Cover photo link (optional)'] = String(page.cover || '').trim();
+  row['Submitted'] = now;
+  row['Note'] = 'Edited on the site';
+  const out = head.map(h => (row[h] instanceof Date ? Utilities.formatDate(row[h], tz, 'yyyy-MM-dd HH:mm:ss') : row[h]));
+  const rowNum = target !== -1 ? target + 1 : lastDataRow_(pages, 2) + 1;
+  pages.getRange(rowNum, 2, 1, head.length - 1).setNumberFormat('@');
+  pages.getRange(rowNum, 1, 1, head.length).setValues([out]);
+  pages.getRange(rowNum, 1).insertCheckboxes();
+
+  // 2. Photos: hide removed photos, keep a single cover and a single flyer
+  const ph = sheet_('Photos');
+  const pv = ph.getDataRange().getValues();
+  const ph_ = pv[0].map(String);
+  const pc = name => ph_.indexOf(name);
+  const removed = new Set((req.removePhotos || []).map(String));
+  const cover = row['Cover photo link (optional)'];
+  for (let i = 1; i < pv.length; i++) {
+    const r = pv[i];
+    if (!matchesCourse_(r[pc('Course code')], r[pc('Instructor (optional)')], code, instructors)) continue;
+    const link = String(r[pc('Image link')]);
+    const type = String(r[pc('Type')]).toLowerCase();
+    let show = r[pc('Show')];
+    if (removed.has(link)) show = false;
+    if (type === 'cover') show = !!cover && link === cover;
+    if (type === 'flyer' && req.flyer) show = !!req.flyer.link && link === req.flyer.link;
+    if (show !== r[pc('Show')]) ph.getRange(i + 1, pc('Show') + 1).setValue(show);
+  }
+
+  CacheService.getScriptCache().remove('site-json');
+  return { ok: true };
 }
 
 /* ------------------------------------------------------------------ helpers */
