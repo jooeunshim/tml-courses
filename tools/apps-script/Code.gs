@@ -2,17 +2,19 @@
  * TML course site: Google Apps Script for the "TML Course Site Data" spreadsheet.
  *
  * What it does
- *   - setup()      run once: creates the faculty Google Form, links it to this sheet,
- *                  adds checkboxes, installs the nightly sync, runs the first sync.
- *   - syncAll()    nightly: fills the Syllabi tab from the Syllabi folder, fills the Photos tab
- *                  from the shared photo folder, copies new form submissions into Pages.
- *   - doGet()      the web app the site reads. Returns every tab (except README and Form
- *                  responses) as JSON, without hidden rows.
+ *   - setup()      run once (and after pasting a new version): adds checkboxes, protects the
+ *                  header rows, writes the README tab, installs the nightly sync, runs the first sync.
+ *   - syncAll()    nightly: fills the Syllabi tab from the Syllabi folder and the Photos tab
+ *                  from the shared photo folder.
+ *   - addSemester() / checkSheet()  menu helpers for the program manager (see the README tab).
+ *   - doGet()      the web app the site reads. Returns every tab (except README and History)
+ *                  as JSON, without hidden rows.
  *   - doPost()     the "Edit this page" feature on the site: checks the edit passcode, saves
  *                  photos to the shared Drive folder and page text to the Pages tab.
  *                  Set the passcode once with the menu TML site > Set edit passcode.
  *
- * Paste this whole file into Extensions > Apps Script, save, choose setup, press Run.
+ * Paste this whole file into Extensions > Apps Script and save. Then, in the sheet, choose
+ * TML site > Run setup again, and deploy a new version (Deploy > Manage deployments).
  */
 
 const CONFIG = {
@@ -22,7 +24,6 @@ const CONFIG = {
   SYLLABI_FOLDER_ID: '',
   // Any syllabus PDF inside a semester folder. Used only to find the Syllabi folder.
   KNOWN_SYLLABUS_FILE_ID: '1Va6D8ug1IxNun_jaw-crQR00Qfwehga6',
-  FORM_TITLE: 'TML course page: highlights and stories',
   SITE_URL: 'https://jooeunshim.github.io/tml-courses/',   // update after moving the site to a TML account
   NEW_PHOTOS_VISIBLE: true,   // photos found in the shared folder show on the site unless unticked
   SYNC_HOUR: 5,               // nightly sync time (hour, spreadsheet time zone)
@@ -39,8 +40,10 @@ const PAGES_HEADER = ['Show', 'Course code', 'Course title (special topics only)
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('TML site')
-    .addItem('Sync now', 'syncAll')
-    .addItem('Show form link', 'showFormLink')
+    .addItem('Add a semester', 'addSemester')
+    .addItem('Check the sheet', 'checkSheet')
+    .addSeparator()
+    .addItem('Sync syllabi and photos now', 'syncAll')
     .addItem('Set edit passcode', 'setEditPasscode')
     .addSeparator()
     .addItem('Run setup again', 'setup')
@@ -63,35 +66,30 @@ function setup() {
   const syllabiId = findSyllabiFolderId_();
   log.push(syllabiId ? 'Syllabi folder found.' : 'Could not find the Syllabi folder. Put its ID in CONFIG.SYLLABI_FOLDER_ID.');
 
-  // 2. Form
-  let form;
+  // 2. The faculty Google Form is no longer used: stop it and unlink it from this sheet
   const formId = props.getProperty('FORM_ID');
   if (formId) {
-    try { form = FormApp.openById(formId); } catch (e) { form = null; }
+    try {
+      const form = FormApp.openById(formId);
+      form.setAcceptingResponses(false);
+      form.removeDestination();
+      log.push('The old faculty form was closed and unlinked. You can delete it from Drive and delete the Form responses tab.');
+    } catch (e) {
+      log.push('The old faculty form could not be opened (it may already be deleted).');
+    }
+    props.deleteProperty('FORM_ID');
   }
-  if (!form) {
-    form = buildForm_();
-    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-    props.setProperty('FORM_ID', form.getId());
-    SpreadsheetApp.flush();
-    Utilities.sleep(2000);
-    const linked = ss.getSheets().find(sh => { const u = sh.getFormUrl && sh.getFormUrl(); return u && u.indexOf(form.getId()) !== -1; })
-      || ss.getSheets().find(sh => /^Form Responses/i.test(sh.getName()));
-    if (linked) linked.setName('Form responses');
-    log.push('Form created.');
-  } else {
-    log.push('Form already exists.');
-  }
-  refreshNameChoices_(form);
 
-  // 3. Checkboxes on Show columns (data rows only)
+  // 3. Checkboxes on Show columns (data rows only), header protection, README
   tidyCheckboxes_();
+  protectHeaders_();
+  writeReadme_();
+  log.push('Header rows protected (Sheets asks before anyone changes them). README tab updated.');
 
-  // 4. Triggers
+  // 4. Triggers: only the nightly sync
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('syncAll').timeBased().everyDays(1).atHour(CONFIG.SYNC_HOUR).create();
-  ScriptApp.newTrigger('onFormSubmitHandler').forSpreadsheet(ss).onFormSubmit().create();
-  log.push('Nightly sync and form trigger installed.');
+  log.push('Nightly sync installed.');
 
   // 5. First sync
   const result = syncAll();
@@ -107,55 +105,9 @@ function setup() {
     log.push('Could not open the photo folder: ' + e.message);
   }
 
-  log.push('Form link for faculty: ' + form.getPublishedUrl());
   Logger.log(log.join('\n'));
   try { SpreadsheetApp.getUi().alert('Setup finished', log.join('\n\n'), SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) {}
   return log.join('\n');
-}
-
-function showFormLink() {
-  const id = PropertiesService.getScriptProperties().getProperty('FORM_ID');
-  const msg = id ? FormApp.openById(id).getPublishedUrl() : 'Run setup first.';
-  SpreadsheetApp.getUi().alert('Faculty form link', msg, SpreadsheetApp.getUi().ButtonSet.OK);
-}
-
-function buildForm_() {
-  const form = FormApp.create(CONFIG.FORM_TITLE);
-  form.setDescription(
-    'Use this form to add or update your course page on the TML course site:\n' + CONFIG.SITE_URL + '\n\n' +
-    'Share what makes your course worth taking. Your page is updated after a quick check.\n' +
-    'Fill in only what you want to show. You can submit again any time to update your page.\n\n' +
-    'Photos and flyers: upload them to the shared Drive folder, in a folder named with your course code (e.g. MSTU 4133):\n' +
-    'https://drive.google.com/drive/folders/' + CONFIG.PHOTOS_FOLDER_ID + '\n' +
-    'Syllabi are linked automatically from the program syllabus folder.');
-  form.setCollectEmail(false);
-  form.setAllowResponseEdits(false);
-  form.setLimitOneResponsePerUser(false);
-
-  form.addListItem().setTitle('Your name').setRequired(true);
-  form.addTextItem().setTitle('Course code').setHelpText('For example: MSTU 4133').setRequired(true)
-    .setValidation(FormApp.createTextValidation().requireTextMatchesPattern('^\\s*[A-Za-z]{4}\\s*\\d{4}\\s*$')
-      .setHelpText('Use the format MSTU 4133').build());
-  form.addTextItem().setTitle('Course title (special topics only)')
-    .setHelpText('Only for courses that share a code, such as MSTU 5199. For example: Embodied Learning & Technology');
-  form.addTextItem().setTitle('Tagline').setHelpText('One sentence that tells students why to take this course (optional).');
-  form.addSectionHeaderItem().setTitle('Course highlights').setHelpText('Up to five. A short title and one or two sentences each.');
-  for (let i = 1; i <= 5; i++) {
-    form.addTextItem().setTitle('Highlight ' + i + ' title');
-    form.addParagraphTextItem().setTitle('Highlight ' + i + ' text');
-  }
-  form.addSectionHeaderItem().setTitle('Story from the classroom (optional)')
-    .setHelpText('One or two sentences about a class activity or showcase. Keep semesters and dates out so the photos can be reused.');
-  form.addTextItem().setTitle('Story title').setHelpText('For example: Final showcase');
-  form.addParagraphTextItem().setTitle('Story text');
-  return form;
-}
-
-function refreshNameChoices_(form) {
-  const names = readTable_('Names').map(r => r['Full name']).filter(Boolean);
-  const unique = Array.from(new Set(names)).sort();
-  const item = form.getItems(FormApp.ItemType.LIST).find(i => i.getTitle() === 'Your name');
-  if (item && unique.length) item.asListItem().setChoiceValues(unique);
 }
 
 /* ------------------------------------------------------------------ nightly sync */
@@ -164,21 +116,11 @@ function syncAll() {
   const parts = [];
   try { parts.push(syncSyllabi_()); } catch (e) { parts.push('Syllabi sync failed: ' + e.message); }
   try { parts.push(syncPhotos_()); } catch (e) { parts.push('Photos sync failed: ' + e.message); }
-  try { parts.push(importFormResponses_()); } catch (e) { parts.push('Form import failed: ' + e.message); }
-  try {
-    const id = PropertiesService.getScriptProperties().getProperty('FORM_ID');
-    if (id) refreshNameChoices_(FormApp.openById(id));
-  } catch (e) { parts.push('Name list refresh failed: ' + e.message); }
   try { tidyCheckboxes_(); } catch (e) { parts.push('Checkbox tidy failed: ' + e.message); }
   CacheService.getScriptCache().remove('site-json');
   const msg = parts.join('\n');
   Logger.log(msg);
   return msg;
-}
-
-function onFormSubmitHandler() {
-  importFormResponses_();
-  CacheService.getScriptCache().remove('site-json');
 }
 
 /* Syllabi: Syllabi > AY 26-27 > Fall 2026 > F26_MSTU 4083.003.pdf */
@@ -268,50 +210,285 @@ function syncPhotos_() {
   return 'Photos: ' + found.length + ' from Drive, ' + keep.length + ' kept from the site.';
 }
 
-/* Form responses -> Pages (unticked until approved) */
-function importFormResponses_() {
+/* ------------------------------------------------------------------ helpers for the program manager */
+
+/* TML site > Add a semester: copies last year's tab for the same term (Fall 2027 copies 2026-fall),
+   clears its syllabus links, and adds a hidden row to the Semesters tab. */
+function addSemester() {
+  const ui = SpreadsheetApp.getUi();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const resp = ss.getSheetByName('Form responses') || ss.getSheets().find(sh => /^Form Responses/i.test(sh.getName()));
-  if (!resp || resp.getLastRow() < 2) return 'Form: no submissions yet.';
-  const values = resp.getDataRange().getValues();
-  const head = values[0].map(String);
+  const r = ui.prompt('Add a semester', 'Which semester? For example: Fall 2027', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const sem = parseSemester_(r.getResponseText());
+  if (!sem) { ui.alert('Please type a term and a year, for example: Fall 2027'); return; }
+
+  const semSh = ss.getSheetByName('Semesters');
+  if (!semSh) { ui.alert('The Semesters tab is missing.'); return; }
+  const semVals = semSh.getDataRange().getDisplayValues();
+  const head = semVals[0].map(h => String(h).trim());
   const col = name => head.indexOf(name);
-  const pages = sheet_('Pages');
-  const tz = Session.getScriptTimeZone();
-  const asStamp = v => (v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd HH:mm:ss') : String(v || ''));
-  const already = new Set(readTable_('Pages').map(r => asStamp(r['Submitted'])).filter(Boolean));
-  const add = [];
-  values.slice(1).forEach(v => {
-    const ts = v[col('Timestamp')];
-    if (!ts) return;
-    const stamp = Utilities.formatDate(new Date(ts), tz, 'yyyy-MM-dd HH:mm:ss');
-    if (already.has(stamp)) return;
-    const get = name => (col(name) >= 0 ? String(v[col(name)] || '').trim() : '');
-    const row = {
-      'Show': false,
-      'Course code': get('Course code').toUpperCase().replace(/^([A-Z]{4})\s*(\d{4})$/, '$1 $2'),
-      'Course title (special topics only)': get('Course title (special topics only)'),
-      'Instructor': get('Your name'),
-      'Tagline': get('Tagline'),
-      'Story title': get('Story title'),
-      'Story text': get('Story text'),
-      'Cover photo link (optional)': '',
-      'Submitted': stamp,
-      'Note': 'New submission. Check it, then tick Show.',
-    };
-    for (let i = 1; i <= 5; i++) {
-      row['Highlight ' + i + ' title'] = get('Highlight ' + i + ' title');
-      row['Highlight ' + i + ' text'] = get('Highlight ' + i + ' text');
-    }
-    add.push(PAGES_HEADER.map(h => row[h] === undefined ? '' : row[h]));
-  });
-  if (add.length) {
-    const start = lastDataRow_(pages, 2) + 1;
-    pages.getRange(start, 2, add.length, PAGES_HEADER.length - 1).setNumberFormat('@');
-    pages.getRange(start, 1, add.length, PAGES_HEADER.length).setValues(add);
-    pages.getRange(start, 1, add.length, 1).insertCheckboxes();
+  const rows = semVals.slice(1).filter(x => String(x[col('Semester id')] || '').trim());
+  const tabOf = x => String((col('Course tab') !== -1 && x[col('Course tab')]) || x[col('Semester id')]).trim();
+  if (rows.some(x => String(x[col('Semester id')]).trim() === sem.id) || ss.getSheetByName(sem.id)) {
+    ui.alert(sem.label + ' is already in the sheet.');
+    return;
   }
-  return 'Form: ' + add.length + ' new submission(s).';
+
+  const source = pickSourceTab_(sem, rows.map(x => ({ id: String(x[col('Semester id')]).trim(), tab: tabOf(x) })),
+    name => !!ss.getSheetByName(name));
+  if (!source) { ui.alert('Could not find a semester tab to copy.'); return; }
+
+  const d = ui.prompt('Add a semester', 'Dates to show under ' + sem.label + ' (optional). For example: Sep 8 to Dec 18, ' + sem.year,
+    ui.ButtonSet.OK_CANCEL);
+  if (d.getSelectedButton() !== ui.Button.OK) return;
+  const dates = d.getResponseText().trim();
+
+  // Copy the tab and place it after the last semester tab
+  const copy = ss.getSheetByName(source).copyTo(ss).setName(sem.id);
+  const tabNames = rows.map(tabOf);
+  let pos = 0;
+  ss.getSheets().forEach((sh, i) => { if (tabNames.indexOf(sh.getName()) !== -1) pos = i + 1; });
+  ss.setActiveSheet(copy);
+  ss.moveActiveSheet(Math.min(pos + 1, ss.getNumSheets()));
+
+  // Syllabus links belong to one semester; the new semester's syllabi link from the Syllabi folder
+  const cHead = copy.getRange(1, 1, 1, copy.getLastColumn()).getDisplayValues()[0];
+  const sylCol = cHead.findIndex(h => /^Syllabus link/i.test(String(h).trim()));
+  if (sylCol !== -1 && copy.getLastRow() > 1) copy.getRange(2, sylCol + 1, copy.getLastRow() - 1, 1).clearContent();
+
+  // New row in Semesters, hidden from the site until Show is ticked
+  const n = lastDataRow_(semSh, 2) + 1;
+  const values = { 'Show': false, 'Semester id': sem.id, 'Label': sem.label, 'Dates': dates, 'Course tab': sem.id, 'Default': false };
+  head.forEach((h, i) => {
+    if (!(h in values)) return;
+    const cell = semSh.getRange(n, i + 1);
+    if (h === 'Show' || h === 'Default') { cell.insertCheckboxes(); cell.setValue(false); }
+    else { cell.setNumberFormat('@'); cell.setValue(values[h]); }
+  });
+
+  protectHeaders_([sem.id]);
+  CacheService.getScriptCache().remove('site-json');
+  ui.alert('Add a semester',
+    'Made the ' + sem.id + ' tab by copying ' + source + '.\n\n' +
+    'Next:\n' +
+    '1. Update the rows that changed. Add a row for a new course. Type x in Hide for a course that is not offered.\n' +
+    '2. Check Days & Time, Location, and Instructor for every course.\n' +
+    '3. Run TML site > Check the sheet.\n' +
+    '4. In the Semesters tab, tick Show for ' + sem.label + ' when it is ready. Tick Default if the site should open on it.',
+    ui.ButtonSet.OK);
+}
+
+/* "Fall 2027", "fall2027", "2027 Fall" -> { id: '2027-fall', label: 'Fall 2027', term, year } */
+function parseSemester_(text) {
+  const m = String(text || '').match(/(fall|spring|winter|summer)\s*(\d{4})|(\d{4})\s*[-_ ]?\s*(fall|spring|winter|summer)/i);
+  if (!m) return null;
+  const term = (m[1] || m[4]).toLowerCase();
+  const year = Number(m[2] || m[3]);
+  return { id: year + '-' + term, label: term.charAt(0).toUpperCase() + term.slice(1) + ' ' + year, term: term, year: year };
+}
+
+/* Tab to copy: the same term in the closest earlier year, else the last listed semester */
+function pickSourceTab_(sem, listed, exists) {
+  for (let y = sem.year - 1; y >= sem.year - 5; y--) {
+    const id = y + '-' + sem.term;
+    const row = listed.find(x => x.id === id);
+    if (row && exists(row.tab)) return row.tab;
+    if (exists(id)) return id;
+  }
+  for (let i = listed.length - 1; i >= 0; i--) if (exists(listed[i].tab)) return listed[i].tab;
+  return '';
+}
+
+/* TML site > Check the sheet: lists rows the site cannot read or will show oddly */
+function checkSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const tabs = {};
+  ss.getSheets().forEach(sh => {
+    if (CONFIG.SKIP_TABS.indexOf(sh.getName()) === -1) tabs[sh.getName()] = sh.getDataRange().getDisplayValues();
+  });
+  const issues = checkTabs_(tabs);
+  const ui = SpreadsheetApp.getUi();
+  if (!issues.length) { ui.alert('Check the sheet', 'No problems found.', ui.ButtonSet.OK); return; }
+  const max = 40;
+  const lines = issues.slice(0, max).map(i => '- ' + i.tab + (i.row ? ', row ' + i.row : '') + ': ' + i.msg);
+  if (issues.length > max) lines.push('... and ' + (issues.length - max) + ' more. Fix these and run the check again.');
+  ui.alert('Check the sheet', issues.length + ' thing(s) to look at:\n\n' + lines.join('\n'), ui.ButtonSet.OK);
+}
+
+/* tabs: { tab name: rows of display values, header first }. Returns [{ tab, row, msg }] */
+function checkTabs_(tabs) {
+  const issues = [];
+  const add = (tab, row, msg) => issues.push({ tab: tab, row: row, msg: msg });
+  const clean = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const normCode = v => clean(v).toUpperCase().replace(/^([A-Z]{4})\s*(\d{4})$/, '$1 $2');
+  const pad = x => (/^\d{1,2}$/.test(x) ? ('00' + x).slice(-3) : x);
+  const objs = v => {
+    if (!v || !v.length) return [];
+    const h = v[0].map(clean);
+    return v.slice(1).map((r, i) => {
+      const o = { _row: i + 2 };
+      h.forEach((k, j) => { o[k] = r[j] == null ? '' : String(r[j]); });
+      return o;
+    });
+  };
+
+  // Semesters
+  const sem = tabs['Semesters'];
+  if (!sem || !sem.length) { add('Semesters', 0, 'The Semesters tab is missing or empty.'); return issues; }
+  const sHead = sem[0].map(clean);
+  ['Show', 'Semester id', 'Label', 'Course tab', 'Default'].forEach(n => {
+    if (sHead.indexOf(n) === -1) add('Semesters', 1, 'The column ' + n + ' is missing. The site needs this exact column name.');
+  });
+  const listed = [], shownIds = [], defaults = [], ids = {};
+  objs(sem).forEach(o => {
+    const id = clean(o['Semester id']);
+    if (!id) return;
+    if (ids[id]) add('Semesters', o._row, id + ' is listed twice.');
+    ids[id] = true;
+    const tab = clean(o['Course tab']) || id;
+    const shown = clean(o['Show']).toUpperCase() !== 'FALSE';
+    if (shown) shownIds.push(id);
+    if (clean(o['Default']).toUpperCase() === 'TRUE') {
+      defaults.push(id);
+      if (!shown) add('Semesters', o._row, id + ' is the Default but Show is not ticked.');
+    }
+    if (!tabs[tab]) add('Semesters', o._row, 'There is no tab named ' + tab + '. Check the Course tab column and the tab name.');
+    else listed.push(tab);
+  });
+  if (!shownIds.length) add('Semesters', 0, 'No semester has Show ticked, so the site has nothing to show.');
+  if (defaults.length > 1) add('Semesters', 0, 'Default is ticked for ' + defaults.join(' and ') + '. Tick only one.');
+  if (!defaults.length) add('Semesters', 0, 'No Default is ticked, so the site opens on the last semester in the list.');
+
+  // Names, and courses hidden in every semester
+  const names = {};
+  objs(tabs['Names']).forEach(o => { const k = clean(o['Name in registrar file']).toUpperCase(); if (k) names[k] = clean(o['Full name']); });
+  const hiddenEverywhere = {};
+  objs(tabs['Hidden courses']).forEach(o => { const code = normCode(o['Course code']); if (code) hiddenEverywhere[code] = true; });
+
+  // Semester tabs
+  Object.keys(tabs).forEach(name => {
+    const v = tabs[name];
+    if (!v || !v.length) return;
+    const head = v[0].map(clean);
+    const isListed = listed.indexOf(name) !== -1;
+    if (!isListed && head.indexOf('Course Code') === -1) return;
+    if (!isListed) add(name, 0, 'This tab is not in the Semesters tab, so the site does not show it.');
+    const c = n => head.indexOf(n);
+    const missing = ['Course Code', 'Section', 'Course Title', 'Instructor'].filter(n => c(n) === -1);
+    if (missing.length) { add(name, 1, 'Missing column: ' + missing.join(', ') + '. Column names must match exactly.'); return; }
+    const hideCol = head.findIndex(h => /^Hide/i.test(h));
+    const seen = {};
+    v.slice(1).forEach((r, i) => {
+      const rowNum = i + 2;
+      if (r.every(x => clean(x) === '')) return;
+      const rawCode = clean(r[c('Course Code')]);
+      if (!rawCode) { add(name, rowNum, 'No Course Code, so the site skips this row.'); return; }
+      const code = normCode(rawCode);
+      if (!/^[A-Z]{4} \d{4}$/.test(code)) add(name, rowNum, 'Course Code ' + rawCode + ' should look like MSTU 4133.');
+      const hide = hideCol !== -1 ? clean(r[hideCol]) : '';
+      if ((hide && hide.toUpperCase() !== 'FALSE') || hiddenEverywhere[code]) return;
+      if (!clean(r[c('Course Title')])) add(name, rowNum, code + ' has no Course Title.');
+      const secs = clean(r[c('Section')]).split(/[\/,\n]/).map(x => pad(x.trim())).filter(Boolean);
+      if (!secs.length) add(name, rowNum, code + ' has no Section.');
+      secs.forEach(sec => {
+        const key = code + ' ' + sec;
+        if (seen[key]) add(name, rowNum, key + ' is also in row ' + seen[key] + '. Delete one, or type x in Hide.');
+        else seen[key] = rowNum;
+      });
+      clean(r[c('Instructor')]).split(/[\/,\n]/).map(x => clean(x)).filter(Boolean).forEach(n => {
+        if (/^[A-Z]\.?\s+\S/.test(n) && !names[n.toUpperCase()]) {
+          add(name, rowNum, n + ' will show with an initial. Add the full name to the Names tab, or type the full name here.');
+        }
+      });
+      const fmt = c('Format') !== -1 ? clean(r[c('Format')]) : '';
+      // same rule as the site: anything else shows as TBA
+      if (fmt && !/hybrid|online|in-person|in person|^tba$/i.test(fmt)) add(name, rowNum, 'Format ' + fmt + ' should be In-Person, Online, or Hybrid. The site shows TBA.');
+    });
+  });
+
+  // Syllabi for the semesters on the site
+  objs(tabs['Syllabi']).forEach(o => {
+    if (shownIds.indexOf(clean(o['Semester id'])) === -1) return;
+    const file = clean(o['File name']);
+    if (clean(o['Section']) === '?') {
+      add('Syllabi', o._row, file + ': ' + clean(o['Course code']) + ' has several files without a section number. Rename them like F26_MSTU 4083.001.pdf.');
+    } else if (/not shared/i.test(o['Note'])) {
+      add('Syllabi', o._row, file + ' is not shared by link, so visitors cannot open it.');
+    }
+  });
+
+  // Pages
+  objs(tabs['Pages']).forEach(o => {
+    if (clean(o['Show']).toUpperCase() !== 'TRUE') return;
+    const code = normCode(o['Course code']);
+    if (!/^[A-Z]{4} \d{4}$/.test(code)) add('Pages', o._row, 'Course code ' + clean(o['Course code']) + ' should look like MSTU 4133.');
+  });
+  return issues;
+}
+
+/* Warning-only protection: Sheets asks "Are you sure?" before anyone edits these cells */
+function protectHeaders_(only) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.getSheets().forEach(sh => {
+    const name = sh.getName();
+    if (only && only.indexOf(name) === -1) return;
+    if (name === 'README' || name === 'Form responses') return;
+    sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(p => {
+      if (String(p.getDescription() || '').indexOf('TML site') === 0) p.remove();
+    });
+    if (sh.getLastColumn() < 1) return;
+    let range, note;
+    if (name === 'Syllabi') {
+      range = sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns());
+      note = 'TML site: rebuilt every night from the Syllabi folder';
+    } else if (name === 'History') {
+      range = sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns());
+      note = 'TML site: earlier versions of course pages';
+    } else {
+      range = sh.getRange(1, 1, 1, sh.getMaxColumns());
+      note = 'TML site: column names the site reads';
+    }
+    range.protect().setDescription(note).setWarningOnly(true);
+  });
+}
+
+function writeReadme_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = sheet_('README');
+  const lines = [
+    '# TML course site: how this sheet works',
+    'The site ' + CONFIG.SITE_URL + ' reads this sheet. A change here shows on the site the next time a page is opened.',
+    '',
+    '# Courses',
+    'Each semester has its own tab, for example 2027-spring. One row is one course section.',
+    'Add a course: add a row and fill in Course Code (MSTU 4133), Section (001), Course Title, Instructor, and the other columns.',
+    'Hide a course for one semester: type x in the Hide column. Delete the row only if it was added by mistake.',
+    'Hide a course in every semester (dissertation, fieldwork, advisement): add its code to the Hidden courses tab.',
+    'Instructor names: the Names tab turns registrar initials (J Kuwata) into full names. You can also type a full name directly.',
+    '',
+    '# New semester',
+    'TML site > Add a semester copies the same term from last year. Update the rows that changed, then tick Show in the Semesters tab.',
+    'Tick Default for the one semester the site should open on.',
+    '',
+    '# Syllabi',
+    'Linked automatically every night from the Syllabi folder (Syllabi > AY 26-27 > Fall 2026). Name files like F26_MSTU 4083.001.pdf.',
+    'The section number after the dot is needed only when a course has several sections. Files must be shared as Anyone with the link.',
+    'TML site > Sync syllabi and photos now runs the same update right away.',
+    '',
+    '# Course pages',
+    'Faculty edit their own pages on the site with Edit this page at the bottom of each course page. Set the passcode with TML site > Set edit passcode.',
+    'Page text is in the Pages tab and photos are in the Photos tab. Untick Show to hide a row. The History tab keeps earlier versions of each page.',
+    '',
+    '# Before you finish',
+    'TML site > Check the sheet lists anything the site cannot read.',
+    'Do not rename tabs or the column names in row 1. Sheets asks before anyone changes them.',
+  ];
+  sh.clear();
+  sh.getRange(1, 1, lines.length, 1).setValues(lines.map(l => [l.replace(/^# /, '')])).setWrap(true).setVerticalAlignment('top');
+  lines.forEach((l, i) => { if (/^# /.test(l)) sh.getRange(i + 1, 1).setFontWeight('bold').setFontSize(i === 0 ? 14 : 11); });
+  sh.setColumnWidth(1, 900);
+  ss.setActiveSheet(sh);
+  ss.moveActiveSheet(1);
 }
 
 /* ------------------------------------------------------------------ web app for the site */

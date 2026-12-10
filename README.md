@@ -6,12 +6,13 @@ A small website for promoting MSTU courses in the Technology, Media and Learning
 
 The site reads the **TML Course Site Data** Google Sheet through a small Apps Script web app (`dataUrl` in `data/site.js`). Semesters, course tables, course pages, photos, and syllabi are all managed in that sheet, so nobody needs to touch this repository for routine updates:
 
-- Each semester, paste the registrar rows into a new tab and add a row to the Semesters tab.
-- Faculty submit highlights and stories through the Google Form. Tick Show in the Pages tab to publish.
-- Photos and flyers go in the shared Drive folder (one folder per course code). The Photos tab fills itself every night.
+- New semester: TML site > Add a semester copies last year's tab for the same term and adds a hidden row to the Semesters tab. Edit the rows that changed, then tick Show.
+- TML site > Check the sheet lists rows the site cannot read (missing codes, duplicate sections, names without a full name, unshared syllabi).
+- Faculty edit their own course pages on the site: **Edit this page** at the bottom of any course page, then the shared passcode (set in the sheet with TML site > Set edit passcode). Text goes to the Pages tab, photos go to the shared Drive folder (`MSTU 4037 Shim` style folders) and the Photos tab. Removed photos are only hidden (Show unticked), and every save keeps the previous text in the History tab.
+- Photos and flyers can also go straight into the shared Drive folder (one folder per course code). The Photos tab fills itself every night.
 - Syllabi are picked up every night from the program Syllabi folder (`F26_MSTU 4083.003.pdf` style names).
 
-Faculty can also edit a course page directly on the site: **Edit this page** at the bottom of any course page, then the shared passcode (set in the sheet with TML site > Set edit passcode). Text goes to the Pages tab, photos go to the shared Drive folder (`MSTU 4037 Shim` style folders) and the Photos tab. Removed photos are only hidden (untick/tick Show in the Photos tab), and every save keeps the previous text in the History tab.
+The README tab in the sheet has the short version for the program manager. Header rows have warning-only protection, so Sheets asks before anyone renames a column the site reads.
 
 The script is in `tools/apps-script/Code.gs`. `tools/sheet-template/` has the xlsx used to create the sheet. If `dataUrl` is empty or the sheet cannot be reached, the site falls back to the files described below.
 
